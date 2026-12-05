@@ -25,7 +25,7 @@
 
         <div class="top-actions">
             <input id="search" class="search glass" type="search" placeholder="Search name, skill, city…" autocomplete="off">
-            <button id="addBtn" class="btn primary">+ Contact</button>
+            <button id="addBtn" class="btn primary" aria-label="Add contact">+<span class="btn-label"> Contact</span></button>
         </div>
     </header>
 
@@ -56,6 +56,9 @@
     </main>
 
     <aside id="panel" class="panel glass">
+        <div id="sheetBar" class="sheet-bar">
+            <button id="sheetToggle" class="sheet-toggle" aria-controls="panelBody"></button>
+        </div>
         <div id="panelBody"></div>
     </aside>
 

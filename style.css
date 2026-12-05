@@ -462,6 +462,11 @@ select {
     padding: 20px;
 }
 
+/* Phone sheet bar: hidden on wide screens */
+.sheet-bar {
+    display: none;
+}
+
 .panel-head {
     display: flex;
     align-items: flex-start;
@@ -1081,38 +1086,131 @@ a.line-link:hover {
 }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 900px) {
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 900px), (max-height: 500px) {
     .topbar {
         flex-wrap: wrap;
-        padding: 12px 16px;
+        padding: 10px 12px;
+        gap: 8px 10px;
+    }
+
+    .brand {
         gap: 10px;
     }
 
-    .group-switch {
-        order: 3;
-        margin: 0;
+    .brand img {
+        height: 20px;
+    }
+
+    .brand-title {
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
     }
 
     .top-actions {
         margin-left: auto;
     }
 
-    .search {
-        width: 150px;
+    #addBtn {
+        padding: 7px 14px;
     }
 
+    .group-switch {
+        order: 3;
+        margin: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .group-switch::-webkit-scrollbar {
+        display: none;
+    }
+
+    .switch-btn {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        flex-shrink: 0;
+    }
+
+    /* The panel becomes a sheet that folds down to one bar */
     .panel {
         top: auto;
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
         width: auto;
-        max-height: 42vh;
+        max-height: 58dvh;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .sheet-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        flex-shrink: 0;
+    }
+
+    .sheet-bar .search {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .sheet-toggle {
+        flex-shrink: 0;
+        border: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+    }
+
+    .sheet-toggle .chev {
+        margin-left: 4px;
+        font-size: 0.7rem;
+    }
+
+    #panelBody {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 6px 16px 16px;
+    }
+
+    .panel.collapsed #panelBody {
+        display: none;
+    }
+
+    /* iOS zooms the page into any field with text smaller than 16px */
+    .search,
+    .field input,
+    .field select,
+    .field textarea,
+    .edit-row input {
+        font-size: 16px;
     }
 
     .zoom-controls {
-        right: 16px;
-        bottom: calc(42vh + 28px);
+        top: calc(var(--top-h, 100px) + 6px);
+        right: 8px;
+        bottom: auto;
+        flex-direction: column;
+        padding: 3px;
+        border-radius: 16px;
+    }
+
+    .zoom-controls button {
+        min-width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
     }
 
     .legend {
@@ -1138,7 +1236,34 @@ a.line-link:hover {
 
     .local-bar {
         left: 50%;
-        top: 110px;
+        top: calc(var(--top-h, 100px) + 52px);
+    }
+}
+
+/* Narrow or sideways phones: "+" only */
+@media (max-width: 420px), (max-height: 500px) {
+    .btn-label {
+        display: none;
+    }
+
+    #addBtn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 1.2rem;
+    }
+}
+
+/* Phones held sideways: one header row, the sheet sits bottom-right */
+@media (max-height: 500px) and (orientation: landscape) {
+    .group-switch {
+        order: 0;
+    }
+
+    .panel {
+        left: auto;
+        width: min(360px, 50vw);
+        max-height: calc(100dvh - var(--top-h, 60px) - 16px);
     }
 }
 

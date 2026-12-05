@@ -471,6 +471,11 @@ select {
     padding: 20px;
 }
 
+/* Phone sheet bar: hidden on wide screens */
+.sheet-bar {
+    display: none;
+}
+
 .panel-head {
     display: flex;
     align-items: flex-start;
@@ -1090,38 +1095,131 @@ a.line-link:hover {
 }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 900px) {
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 900px), (max-height: 500px) {
     .topbar {
         flex-wrap: wrap;
-        padding: 12px 16px;
+        padding: 10px 12px;
+        gap: 8px 10px;
+    }
+
+    .brand {
         gap: 10px;
     }
 
-    .group-switch {
-        order: 3;
-        margin: 0;
+    .brand img {
+        height: 20px;
+    }
+
+    .brand-title {
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
     }
 
     .top-actions {
         margin-left: auto;
     }
 
-    .search {
-        width: 150px;
+    #addBtn {
+        padding: 7px 14px;
     }
 
+    .group-switch {
+        order: 3;
+        margin: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .group-switch::-webkit-scrollbar {
+        display: none;
+    }
+
+    .switch-btn {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        flex-shrink: 0;
+    }
+
+    /* The panel becomes a sheet that folds down to one bar */
     .panel {
         top: auto;
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
         width: auto;
-        max-height: 42vh;
+        max-height: 58dvh;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .sheet-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        flex-shrink: 0;
+    }
+
+    .sheet-bar .search {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .sheet-toggle {
+        flex-shrink: 0;
+        border: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+    }
+
+    .sheet-toggle .chev {
+        margin-left: 4px;
+        font-size: 0.7rem;
+    }
+
+    #panelBody {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 6px 16px 16px;
+    }
+
+    .panel.collapsed #panelBody {
+        display: none;
+    }
+
+    /* iOS zooms the page into any field with text smaller than 16px */
+    .search,
+    .field input,
+    .field select,
+    .field textarea,
+    .edit-row input {
+        font-size: 16px;
     }
 
     .zoom-controls {
-        right: 16px;
-        bottom: calc(42vh + 28px);
+        top: calc(var(--top-h, 100px) + 6px);
+        right: 8px;
+        bottom: auto;
+        flex-direction: column;
+        padding: 3px;
+        border-radius: 16px;
+    }
+
+    .zoom-controls button {
+        min-width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
     }
 
     .legend {
@@ -1147,7 +1245,34 @@ a.line-link:hover {
 
     .local-bar {
         left: 50%;
-        top: 110px;
+        top: calc(var(--top-h, 100px) + 52px);
+    }
+}
+
+/* Narrow or sideways phones: "+" only */
+@media (max-width: 420px), (max-height: 500px) {
+    .btn-label {
+        display: none;
+    }
+
+    #addBtn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 1.2rem;
+    }
+}
+
+/* Phones held sideways: one header row, the sheet sits bottom-right */
+@media (max-height: 500px) and (orientation: landscape) {
+    .group-switch {
+        order: 0;
+    }
+
+    .panel {
+        left: auto;
+        width: min(360px, 50vw);
+        max-height: calc(100dvh - var(--top-h, 60px) - 16px);
     }
 }
 
@@ -1183,7 +1308,7 @@ a.line-link:hover {
 
         <div class="top-actions">
             <input id="search" class="search glass" type="search" placeholder="Search name, skill, city…" autocomplete="off">
-            <button id="addBtn" class="btn primary">+ Contact</button>
+            <button id="addBtn" class="btn primary" aria-label="Add contact">+<span class="btn-label"> Contact</span></button>
         </div>
     </header>
 
@@ -1214,6 +1339,9 @@ a.line-link:hover {
     </main>
 
     <aside id="panel" class="panel glass">
+        <div id="sheetBar" class="sheet-bar">
+            <button id="sheetToggle" class="sheet-toggle" aria-controls="panelBody"></button>
+        </div>
         <div id="panelBody"></div>
     </aside>
 
@@ -2753,6 +2881,7 @@ window.PROJECTS = [
     }
 
     function select(id, centre = false) {
+        if (id) setSheet(true);
         if (id && !nodeById.has(id) && id.startsWith('contact:') && contacts.some(c => 'contact:' + c.id === id)) {
             state.selected = { type: 'contact', id }; // not drawn in this view, but show the profile
         } else if (!id || !nodeById.has(id)) {
@@ -2786,14 +2915,58 @@ window.PROJECTS = [
         renderPanel();
         applyClasses();
     });
+    $('#search').addEventListener('focus', () => setSheet(true));
+
+    // ---------- Phone layout ----------
+    // On small screens the side panel becomes a sheet at the bottom (at the
+    // side in landscape) that folds down to one bar, and the search moves into it.
+    const MOBILE = matchMedia('(max-width: 900px), (max-height: 500px)');
+    const panel = $('#panel');
+    let sheetOpen = false;
+
+    function setSheet(open) {
+        if (open === sheetOpen) return;
+        sheetOpen = open;
+        panel.classList.toggle('collapsed', !open);
+        const t = $('#sheetToggle');
+        t.innerHTML = open ? 'Map <span class="chev">▾</span>' : 'List <span class="chev">▴</span>';
+        t.setAttribute('aria-expanded', open);
+        t.title = open ? 'Hide the list' : 'Show the list';
+        if (MOBILE.matches) refocus();
+    }
+
+    // Fit the graph into the space the panel leaves free
+    function refocus() {
+        const n = state.selected && nodeById.get(state.selected.id);
+        n ? centreOn(n) : fit(true);
+    }
+
+    function placeSearch() {
+        const s = $('#search');
+        const home = MOBILE.matches ? $('#sheetBar') : $('.top-actions');
+        if (s.parentNode !== home) home.prepend(s);
+    }
+
+    $('#sheetToggle').addEventListener('click', () => setSheet(!sheetOpen));
+    new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', $('.topbar').offsetHeight + 'px')).observe($('.topbar'));
+    let resizeTimer;
+    addEventListener('resize', () => {
+        placeSearch();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(refocus, 150);
+    });
 
     // ---------- View: pan / zoom / fit ----------
     function stageArea() {
-        const narrow = innerWidth <= 900;
-        const top = narrow ? 110 : 76;
-        const right = narrow ? 0 : 360 + 40;
-        const bottom = narrow ? innerHeight * 0.42 + 24 : 20;
-        return { x: 0, y: top, w: innerWidth - right, h: innerHeight - top - bottom };
+        const top = $('.topbar').getBoundingClientRect().bottom + 4;
+        const p = panel.getBoundingClientRect();
+        let right = 0, bottom = 20;
+        if (!MOBILE.matches) right = innerWidth - p.left + 20;
+        else if (!sheetOpen || p.width > innerWidth * 0.6) {
+            bottom = innerHeight - p.top + 8; // sheet along the bottom
+            right = 44; // keep clear of the zoom column
+        } else right = innerWidth - p.left + 12; // open sheet at the side (landscape)
+        return { x: 0, y: top, w: innerWidth - right, h: Math.max(80, innerHeight - top - bottom) };
     }
 
     function fit(animate) {
@@ -3250,6 +3423,9 @@ window.PROJECTS = ${JSON.stringify(getProjects(), null, 2)};
 
     // ---------- Start ----------
     if (PUBLIC) document.body.classList.add('public');
+    sheetOpen = true;
+    setSheet(false); // phones start with the list folded away
+    placeSearch();
     pruneLocal();
     rebuild();
     for (let i = 0; i < 150; i++) tick(); // settle before the first paint

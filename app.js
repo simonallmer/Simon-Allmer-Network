@@ -910,6 +910,7 @@
     }
 
     function select(id, centre = false) {
+        if (id) setSheet(true);
         if (id && !nodeById.has(id) && id.startsWith('contact:') && contacts.some(c => 'contact:' + c.id === id)) {
             state.selected = { type: 'contact', id }; // not drawn in this view, but show the profile
         } else if (!id || !nodeById.has(id)) {
@@ -943,14 +944,58 @@
         renderPanel();
         applyClasses();
     });
+    $('#search').addEventListener('focus', () => setSheet(true));
+
+    // ---------- Phone layout ----------
+    // On small screens the side panel becomes a sheet at the bottom (at the
+    // side in landscape) that folds down to one bar, and the search moves into it.
+    const MOBILE = matchMedia('(max-width: 900px), (max-height: 500px)');
+    const panel = $('#panel');
+    let sheetOpen = false;
+
+    function setSheet(open) {
+        if (open === sheetOpen) return;
+        sheetOpen = open;
+        panel.classList.toggle('collapsed', !open);
+        const t = $('#sheetToggle');
+        t.innerHTML = open ? 'Map <span class="chev">▾</span>' : 'List <span class="chev">▴</span>';
+        t.setAttribute('aria-expanded', open);
+        t.title = open ? 'Hide the list' : 'Show the list';
+        if (MOBILE.matches) refocus();
+    }
+
+    // Fit the graph into the space the panel leaves free
+    function refocus() {
+        const n = state.selected && nodeById.get(state.selected.id);
+        n ? centreOn(n) : fit(true);
+    }
+
+    function placeSearch() {
+        const s = $('#search');
+        const home = MOBILE.matches ? $('#sheetBar') : $('.top-actions');
+        if (s.parentNode !== home) home.prepend(s);
+    }
+
+    $('#sheetToggle').addEventListener('click', () => setSheet(!sheetOpen));
+    new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', $('.topbar').offsetHeight + 'px')).observe($('.topbar'));
+    let resizeTimer;
+    addEventListener('resize', () => {
+        placeSearch();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(refocus, 150);
+    });
 
     // ---------- View: pan / zoom / fit ----------
     function stageArea() {
-        const narrow = innerWidth <= 900;
-        const top = narrow ? 110 : 76;
-        const right = narrow ? 0 : 360 + 40;
-        const bottom = narrow ? innerHeight * 0.42 + 24 : 20;
-        return { x: 0, y: top, w: innerWidth - right, h: innerHeight - top - bottom };
+        const top = $('.topbar').getBoundingClientRect().bottom + 4;
+        const p = panel.getBoundingClientRect();
+        let right = 0, bottom = 20;
+        if (!MOBILE.matches) right = innerWidth - p.left + 20;
+        else if (!sheetOpen || p.width > innerWidth * 0.6) {
+            bottom = innerHeight - p.top + 8; // sheet along the bottom
+            right = 44; // keep clear of the zoom column
+        } else right = innerWidth - p.left + 12; // open sheet at the side (landscape)
+        return { x: 0, y: top, w: innerWidth - right, h: Math.max(80, innerHeight - top - bottom) };
     }
 
     function fit(animate) {
@@ -1407,6 +1452,9 @@ window.PROJECTS = ${JSON.stringify(getProjects(), null, 2)};
 
     // ---------- Start ----------
     if (PUBLIC) document.body.classList.add('public');
+    sheetOpen = true;
+    setSheet(false); // phones start with the list folded away
+    placeSearch();
     pruneLocal();
     rebuild();
     for (let i = 0; i < 150; i++) tick(); // settle before the first paint
