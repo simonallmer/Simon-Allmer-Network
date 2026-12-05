@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allmer Network</title>
+    <meta name="description" content="Professional contacts of Simon Allmer Entertainment, grouped by studio">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="logo.png" alt="Simon Allmer">
+            <span class="brand-title">Network</span>
+        </div>
+
+        <div class="group-switch glass" role="tablist" aria-label="Group contacts by">
+            <button class="switch-btn active" data-mode="studios">Studios</button>
+            <button class="switch-btn" data-mode="skills">Skills</button>
+            <button class="switch-btn" data-mode="locations">Locations</button>
+            <button class="switch-btn" data-mode="projects">Projects</button>
+        </div>
+
+        <div class="top-actions">
+            <input id="search" class="search glass" type="search" placeholder="Search name, skill, city…" autocomplete="off">
+            <button id="addBtn" class="btn primary">+ Contact</button>
+        </div>
+    </header>
+
+    <div id="legend" class="legend glass"></div>
+
+    <main class="stage">
+        <svg id="graph" aria-label="Contact network graph">
+            <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="8" result="b" />
+                    <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+            <g id="viewport">
+                <g id="links"></g>
+                <g id="nodes"></g>
+            </g>
+        </svg>
+
+        <div class="zoom-controls glass">
+            <button id="zoomIn" title="Zoom in">+</button>
+            <button id="zoomOut" title="Zoom out">−</button>
+            <button id="fitBtn" title="Fit everything in view">Fit</button>
+        </div>
+    </main>
+
+    <aside id="panel" class="panel glass">
+        <div id="panelBody"></div>
+    </aside>
+
+    <div id="localBar" class="local-bar glass hidden">
+        <span id="localText"></span>
+        <button id="exportBtn" class="btn primary small">Export contacts.js</button>
+        <button id="clearLocalBtn" class="btn ghost small">Discard</button>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <form id="contactForm" class="modal-card glass">
+            <div class="modal-head">
+                <h2 id="modalTitle">New contact</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <label class="field">
+                <span>Name *</span>
+                <input name="name" required>
+            </label>
+
+            <fieldset class="field">
+                <legend>Studios</legend>
+                <div id="studioChecks" class="checks"></div>
+            </fieldset>
+
+            <div class="row">
+                <label class="field">
+                    <span>Skills <em>comma separated</em></span>
+                    <input name="skills" placeholder="Camera, Visual Effects">
+                </label>
+                <label class="field">
+                    <span>Locations <em>comma separated</em></span>
+                    <input name="locations" placeholder="Vienna, London">
+                </label>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Phone</span>
+                    <input name="phone" type="tel" placeholder="+43 …">
+                </label>
+                <label class="field">
+                    <span>Email</span>
+                    <input name="email" type="email">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Website</span>
+                <input name="website" placeholder="example.com">
+            </label>
+
+            <fieldset class="field">
+                <legend>Social media <em>handle or link</em></legend>
+                <div id="socialInputs" class="row wrap"></div>
+            </fieldset>
+
+            <div class="row">
+                <label class="field rating-field">
+                    <span>Rating <em>professionalism &amp; vision</em></span>
+                    <select name="rating">
+                        <option value="">Not rated</option>
+                        <option value="1">★☆☆☆☆ 1</option>
+                        <option value="2">★★☆☆☆ 2</option>
+                        <option value="3">★★★☆☆ 3</option>
+                        <option value="4">★★★★☆ 4</option>
+                        <option value="5">★★★★★ 5</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Rating comment</span>
+                    <input name="review" placeholder="Strengths, weaknesses…">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Notes</span>
+                <textarea name="notes" rows="3" placeholder="Where you met, rates, past projects…"></textarea>
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="projectModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <form id="projectForm" class="modal-card glass wide">
+            <div class="modal-head">
+                <h2 id="projectModalTitle">New project</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Title *</span>
+                    <input name="title" required>
+                </label>
+                <label class="field medium-field">
+                    <span>Medium</span>
+                    <select name="studio" id="projectStudio"></select>
+                </label>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Format</span>
+                    <input name="format" placeholder="Short film">
+                </label>
+                <label class="field">
+                    <span>Brand</span>
+                    <input name="brand" placeholder="Scaretales">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Page link</span>
+                <input name="link" placeholder="https://…">
+            </label>
+
+            <fieldset class="field">
+                <legend>Shoot <em>2027-02-01 for a day, 2027-01 for a month</em></legend>
+                <div class="row wrap">
+                    <label class="field"><span>From</span><input name="shootFrom" placeholder="2027-02-01"></label>
+                    <label class="field"><span>To</span><input name="shootTo" placeholder="2027-02-03"></label>
+                    <label class="field"><span>Backup day</span><input name="shootBackup" placeholder="2027-02-04"></label>
+                </div>
+                <label class="field shoot-note"><span>Shoot note</span><input name="shootNote" placeholder="Exact date not set yet"></label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>Next steps <em>who: a contact's name, or anyone else</em></legend>
+                <div id="stepRows" class="edit-rows"></div>
+                <button type="button" class="btn ghost small add-row" data-add="step">+ Add step</button>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>Credits <em>leave the person empty for an open role</em></legend>
+                <div id="creditRows" class="edit-rows"></div>
+                <button type="button" class="btn ghost small add-row" data-add="credit">+ Add role</button>
+            </fieldset>
+
+            <label class="field">
+                <span>Notes</span>
+                <textarea name="notes" rows="2"></textarea>
+            </label>
+
+            <datalist id="peopleList"></datalist>
+
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="contacts.js"></script>
+    <script src="projects.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

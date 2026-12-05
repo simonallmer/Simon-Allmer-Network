@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allmer Network — Shared</title>
+    <meta name="description" content="Professional contacts of Simon Allmer Entertainment, grouped by studio">
+    <style>
+/* ========================================
+   Allmer Network — styles
+   Follows the look of the Simon Allmer Catalog
+   ======================================== */
+
+:root {
+    --bg: #0a0a0f;
+    --bg-2: #13131a;
+    --text: #ffffff;
+    --text-2: #a0a0b0;
+    --text-3: #6b6b7b;
+    --glass-bg: rgba(0, 0, 0, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    --accent: #ffffff;
+    --font: 'Futura', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --panel-w: 360px;
+    --radius: 14px;
+    --star: #fbbf24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font);
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a1f 50%, #0a0f1a 100%);
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    pointer-events: none;
+}
+
+.topbar>* {
+    pointer-events: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.brand img {
+    height: 26px;
+    width: auto;
+}
+
+.brand-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: var(--text);
+}
+
+.group-switch {
+    display: flex;
+    border-radius: 999px;
+    padding: 4px;
+    margin: 0 auto;
+}
+
+.switch-btn {
+    background: none;
+    border: 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.switch-btn:hover {
+    color: var(--text);
+}
+
+.switch-btn.active {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--text);
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.search {
+    width: 230px;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.search:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.btn.primary {
+    background: #ffffff;
+    color: #0a0a0f;
+    border-color: #ffffff;
+}
+
+.btn.primary:hover {
+    background: #e5e5ea;
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.btn.danger {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.4);
+    background: transparent;
+}
+
+.btn.danger:hover {
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.btn.small {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+}
+
+.icon-btn {
+    background: none;
+    border: 0;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--text-2);
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.icon-btn:hover {
+    color: var(--text);
+}
+
+/* ---------- Legend ---------- */
+.legend {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 15;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    max-width: 240px;
+}
+
+.legend-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 4px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: none;
+    border: 0;
+    padding: 3px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+}
+
+.legend-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.legend-item.off {
+    opacity: 0.35;
+}
+
+.legend-gap {
+    margin-top: 10px;
+}
+
+.star-filter {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 2px;
+}
+
+.star-btn {
+    background: none;
+    border: 0;
+    padding: 2px 3px;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.star-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.star-btn.on {
+    color: var(--star);
+}
+
+.star-filter-label {
+    margin-left: auto;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.legend-hint {
+    font-size: 0.68rem;
+    color: var(--text-3);
+    padding: 2px 4px 0;
+}
+
+.stars {
+    color: var(--star);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.stars.small {
+    font-size: 0.7rem;
+    margin-left: 8px;
+    font-weight: 400;
+}
+
+.stars.large {
+    font-size: 1.25rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.legend-item .count {
+    margin-left: auto;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ---------- Graph ---------- */
+.stage {
+    position: fixed;
+    inset: 0;
+}
+
+#graph {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#graph.panning {
+    cursor: grabbing;
+}
+
+.link {
+    stroke-width: 1.4;
+    stroke-opacity: 0.35;
+    transition: stroke-opacity 0.2s;
+}
+
+.link.hl {
+    stroke-opacity: 0.9;
+    stroke-width: 2;
+}
+
+.node {
+    cursor: pointer;
+    transition: opacity 0.25s;
+}
+
+.dim {
+    opacity: 0.12;
+}
+
+.link.dim {
+    stroke-opacity: 0.05;
+}
+
+.hub-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: #ffffff;
+    pointer-events: none;
+}
+
+.contact-initials {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #ffffff;
+    pointer-events: none;
+}
+
+.contact-name {
+    font-size: 12px;
+    fill: #ffffff;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: rgba(10, 10, 15, 0.85);
+    stroke-width: 3px;
+}
+
+.contact-sub {
+    font-size: 9.5px;
+    fill: var(--text-2);
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: rgba(10, 10, 15, 0.85);
+    stroke-width: 3px;
+}
+
+.contact-stars {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    fill: var(--star);
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: rgba(10, 10, 15, 0.85);
+    stroke-width: 3px;
+}
+
+.node.selected .contact-core {
+    stroke: #ffffff;
+    stroke-width: 2;
+}
+
+/* ---------- Zoom controls ---------- */
+.zoom-controls {
+    position: fixed;
+    right: calc(var(--panel-w) + 36px);
+    bottom: 20px;
+    z-index: 15;
+    display: flex;
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.zoom-controls button {
+    background: none;
+    border: 0;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-2);
+}
+
+.zoom-controls button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+}
+
+/* ---------- Side panel ---------- */
+.panel {
+    position: fixed;
+    top: 76px;
+    right: 20px;
+    bottom: 20px;
+    width: var(--panel-w);
+    z-index: 18;
+    border-radius: var(--radius);
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.panel h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.panel h3 {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 500;
+    margin: 18px 0 8px;
+}
+
+.muted {
+    color: var(--text-2);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.back-link {
+    background: none;
+    border: 0;
+    color: var(--text-2);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.chip.studio {
+    border-color: transparent;
+}
+
+/* ---------- Projects ---------- */
+.project-date {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    fill: var(--text-2);
+}
+
+.contact-name.guest-name {
+    fill: var(--text-2);
+}
+
+.credit-person.guest {
+    color: var(--text-2);
+}
+
+.shoot-line {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.link-line {
+    margin-top: 10px;
+}
+
+.step .step-task {
+    font-size: 0.85rem;
+}
+
+.step.done {
+    opacity: 0.45;
+}
+
+.step.done .step-task {
+    text-decoration: line-through;
+}
+
+/* Project form */
+.modal-card.wide {
+    width: min(760px, 100%);
+}
+
+.medium-field {
+    flex: 0 0 190px;
+}
+
+.shoot-note {
+    margin-top: 10px;
+}
+
+.edit-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.edit-row {
+    display: grid;
+    gap: 6px;
+    align-items: center;
+}
+
+.step-row {
+    grid-template-columns: 28px 1.4fr 1fr 28px;
+}
+
+.credit-row {
+    grid-template-columns: 1fr 0.9fr 1.2fr 1fr 28px;
+}
+
+.edit-row input:not([type=checkbox]) {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.82rem;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.edit-row input:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.done-check {
+    display: grid;
+    place-items: center;
+}
+
+.done-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #ffffff;
+}
+
+.row-del {
+    width: 28px;
+    height: 28px;
+}
+
+.add-row {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.panel-head .btn.small {
+    flex-shrink: 0;
+}
+
+.eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 4px;
+}
+
+.chip.brand {
+    cursor: default;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chip.brand:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.brand-line {
+    margin-top: 10px;
+}
+
+.h3-count {
+    letter-spacing: 0.05em;
+    text-transform: none;
+    margin-left: 6px;
+    color: var(--text-3);
+    opacity: 0.8;
+}
+
+.credits {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.credit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.credit-role {
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.credit-role .character,
+.credit-role .credit-note {
+    font-size: 0.72rem;
+    color: var(--text-2);
+}
+
+.credit-role .credit-note {
+    color: var(--text-3);
+    font-style: italic;
+}
+
+.credit-person {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    background: none;
+    border: 0;
+    padding: 3px 6px;
+    border-radius: 8px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+button.credit-person {
+    cursor: pointer;
+}
+
+button.credit-person:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.credit-person.open {
+    color: var(--text-3);
+}
+
+.credit-person .stars.small {
+    margin-left: 0;
+}
+
+.avatar.small {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.58rem;
+    font-weight: 600;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar.small::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--bg-2);
+}
+
+.avatar.small span {
+    position: relative;
+    z-index: 1;
+}
+
+.avatar.small.outside {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.avatar.small.open {
+    background: none;
+    border: 1px dashed var(--text-3);
+}
+
+.avatar.small.open::after {
+    display: none;
+}
+
+.panel-gap {
+    height: 18px;
+}
+
+.credit-link {
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+}
+
+.credit-link .kind {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    width: auto;
+    min-width: 76px;
+    text-transform: none;
+    font-weight: 600;
+}
+
+.contact-name.open-role {
+    fill: var(--text-3);
+}
+
+.contact-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.line-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+a.line-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.line-link .kind {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    width: 76px;
+    flex-shrink: 0;
+}
+
+.notes {
+    white-space: pre-wrap;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-2);
+}
+
+.panel-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.directory {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dir-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+}
+
+.dir-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.dir-item .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    position: relative;
+}
+
+.dir-item .avatar::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    z-index: 0;
+}
+
+.dir-item .avatar span {
+    position: relative;
+    z-index: 1;
+}
+
+.dir-item .who {
+    min-width: 0;
+}
+
+.dir-item .who strong {
+    display: block;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.dir-item .who small {
+    display: block;
+    color: var(--text-2);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty {
+    color: var(--text-3);
+    font-size: 0.85rem;
+    padding: 10px;
+}
+
+/* ---------- Local changes bar ---------- */
+.local-bar {
+    position: fixed;
+    left: calc((100% - var(--panel-w) - 40px) / 2);
+    top: 72px;
+    transform: translateX(-50%);
+    z-index: 25;
+    border-radius: 999px;
+    padding: 8px 8px 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--text-2);
+}
+
+/* ---------- Modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.55);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.modal-card {
+    width: min(620px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 22px;
+    background: rgba(16, 16, 22, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-head h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.field>span,
+.field>legend {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 6px;
+}
+
+.field em {
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-3);
+    opacity: 0.8;
+}
+
+.field input,
+.field textarea,
+.field select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    outline: none;
+    width: 100%;
+    resize: vertical;
+}
+
+.field select option {
+    background: var(--bg-2);
+}
+
+.rating-field {
+    flex: 0 0 170px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row.wrap {
+    flex-wrap: wrap;
+}
+
+.row.wrap .field {
+    flex: 1 1 160px;
+}
+
+.row.wrap .field>span {
+    margin-bottom: 0;
+}
+
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.82rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.check input {
+    display: none;
+}
+
+.check:has(input:checked) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--c);
+}
+
+.check .dot {
+    opacity: 0.4;
+}
+
+.check:has(input:checked) .dot {
+    opacity: 1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+    .topbar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .group-switch {
+        order: 3;
+        margin: 0;
+    }
+
+    .top-actions {
+        margin-left: auto;
+    }
+
+    .search {
+        width: 150px;
+    }
+
+    .panel {
+        top: auto;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: auto;
+        max-height: 42vh;
+    }
+
+    .zoom-controls {
+        right: 16px;
+        bottom: calc(42vh + 28px);
+    }
+
+    .legend {
+        display: none;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .rating-field,
+    .medium-field {
+        flex: 1 1 auto;
+    }
+
+    .credit-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .credit-row .row-del {
+        justify-self: end;
+    }
+
+    .local-bar {
+        left: 50%;
+        top: 110px;
+    }
+}
+
+.dot.dashed {
+    background: none;
+    border: 1.5px dashed var(--text-2);
+}
+
+/* share.html: read-only, no ratings or notes */
+.public #addBtn,
+.public #localBar,
+.public .panel-actions,
+.public [data-action="new-project"] {
+    display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABwgAAADSCAYAAABekZRBAAAF0mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNS41LjAiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICAgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIgogICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIKICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgeG1wOkNyZWF0ZURhdGU9IjIwMjMtMDktMjNUMDA6NTU6MDArMDIwMCIKICAgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDktMjNUMDA6NTY6NTcrMDI6MDAiCiAgIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDktMjNUMDA6NTY6NTcrMDI6MDAiCiAgIHBob3Rvc2hvcDpEYXRlQ3JlYXRlZD0iMjAyMy0wOS0yM1QwMDo1NTowMCswMjAwIgogICBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIgogICBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEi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Bl4BfIrSEcZsRCQ9IemHkt4ObARMxnO5zGwASTod+HfgI8DPgJm5FZlZFkm/Ai5Kin8TZUxQR/TkAuEQSU9JOr952flKSiu4QwE/nM/fU8D5lJYhr5S0tqRD/WLDzOz5SXpY0umSxkp6I+UkwU7A94DbUosrJ1iuoJyy3wpYXtL6kg6Q9GtJT+WWZzZYmnvVPSg3754R1kUR8SJgv6T42ZTFKqtI0hRKW80MLwPGJWXPl6THJX1b0psoLxD2A/6A56PaCEn6vaQdKP8MfAg4DXg4tyozs3qazcMnS9oWWAHYDpgETMutzMwSZJ4iHB8RozrxRYt04kvaopn58VfgwIh4LbAtMAZYndKWtK/+vAtoBnADZRfpecC5ktyi1cxshCTdQ3lBeQpARKxI+b2z2hyf1YFX07mNOU9QWptMmeNzPXC9pOkdyjCzDpE0OSKuorQptu74LPDypOxTJV2XlD3oJgA7kvOc98WIOL7tv3cl/Y3yDHhERKwAbEl5Rl4TWANYIq8661WSHgJOBU6NiEWADYEtKO2116R03DAz62uSHgfOAM5ofha+A3hP89dVgJcAyqvQzLpJ0kUR8StKx67aVqNs1po00i/q2wUzSbcARzcfImJRyiLhapTTHkvN9Vmc3v6hHcBjlN3pQ5/pwK3AFEl3JdaWbTZ1dxd36wXRLOr+Oa6pmGXzdyf+/78nSLoXuBe4YM6/HxGLA6+nvDCZ+3fQnJ+nefbP8rk/U4GpknwKoLPuAW6pmOc23gNG0pSIWJfSBtM6b2XyTpONT8odeJJuiYh9gNFJJbwd+G1S9gKT9ADlJcIkgGZ2yev452Lhy4Blms/SzV+Xosc7DyV6LLuAGiTNotz3XjD095rF6DdRrq1X88/ras5ra7G6lfaNe7r0vTOp+3vUIw/a5Rbq/v9/Q8WsKpqfhb9pPgBExGLASpT71Dk/KwKLJpRpnTWjS987ldL5r4a7K+X0swMpa04ZdoqIkyVFUr6ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZddf/By27HH2KtB0DAAAAAElFTkSuQmCC" alt="Simon Allmer">
+            <span class="brand-title">Network</span>
+        </div>
+
+        <div class="group-switch glass" role="tablist" aria-label="Group contacts by">
+            <button class="switch-btn active" data-mode="studios">Studios</button>
+            <button class="switch-btn" data-mode="skills">Skills</button>
+            <button class="switch-btn" data-mode="locations">Locations</button>
+            <button class="switch-btn" data-mode="projects">Projects</button>
+        </div>
+
+        <div class="top-actions">
+            <input id="search" class="search glass" type="search" placeholder="Search name, skill, city…" autocomplete="off">
+            <button id="addBtn" class="btn primary">+ Contact</button>
+        </div>
+    </header>
+
+    <div id="legend" class="legend glass"></div>
+
+    <main class="stage">
+        <svg id="graph" aria-label="Contact network graph">
+            <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="8" result="b" />
+                    <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+            <g id="viewport">
+                <g id="links"></g>
+                <g id="nodes"></g>
+            </g>
+        </svg>
+
+        <div class="zoom-controls glass">
+            <button id="zoomIn" title="Zoom in">+</button>
+            <button id="zoomOut" title="Zoom out">−</button>
+            <button id="fitBtn" title="Fit everything in view">Fit</button>
+        </div>
+    </main>
+
+    <aside id="panel" class="panel glass">
+        <div id="panelBody"></div>
+    </aside>
+
+    <div id="localBar" class="local-bar glass hidden">
+        <span id="localText"></span>
+        <button id="exportBtn" class="btn primary small">Export contacts.js</button>
+        <button id="clearLocalBtn" class="btn ghost small">Discard</button>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <form id="contactForm" class="modal-card glass">
+            <div class="modal-head">
+                <h2 id="modalTitle">New contact</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <label class="field">
+                <span>Name *</span>
+                <input name="name" required>
+            </label>
+
+            <fieldset class="field">
+                <legend>Studios</legend>
+                <div id="studioChecks" class="checks"></div>
+            </fieldset>
+
+            <div class="row">
+                <label class="field">
+                    <span>Skills <em>comma separated</em></span>
+                    <input name="skills" placeholder="Camera, Visual Effects">
+                </label>
+                <label class="field">
+                    <span>Locations <em>comma separated</em></span>
+                    <input name="locations" placeholder="Vienna, London">
+                </label>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Phone</span>
+                    <input name="phone" type="tel" placeholder="+43 …">
+                </label>
+                <label class="field">
+                    <span>Email</span>
+                    <input name="email" type="email">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Website</span>
+                <input name="website" placeholder="example.com">
+            </label>
+
+            <fieldset class="field">
+                <legend>Social media <em>handle or link</em></legend>
+                <div id="socialInputs" class="row wrap"></div>
+            </fieldset>
+
+            <div class="row">
+                <label class="field rating-field">
+                    <span>Rating <em>professionalism &amp; vision</em></span>
+                    <select name="rating">
+                        <option value="">Not rated</option>
+                        <option value="1">★☆☆☆☆ 1</option>
+                        <option value="2">★★☆☆☆ 2</option>
+                        <option value="3">★★★☆☆ 3</option>
+                        <option value="4">★★★★☆ 4</option>
+                        <option value="5">★★★★★ 5</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Rating comment</span>
+                    <input name="review" placeholder="Strengths, weaknesses…">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Notes</span>
+                <textarea name="notes" rows="3" placeholder="Where you met, rates, past projects…"></textarea>
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="projectModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <form id="projectForm" class="modal-card glass wide">
+            <div class="modal-head">
+                <h2 id="projectModalTitle">New project</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Title *</span>
+                    <input name="title" required>
+                </label>
+                <label class="field medium-field">
+                    <span>Medium</span>
+                    <select name="studio" id="projectStudio"></select>
+                </label>
+            </div>
+
+            <div class="row">
+                <label class="field">
+                    <span>Format</span>
+                    <input name="format" placeholder="Short film">
+                </label>
+                <label class="field">
+                    <span>Brand</span>
+                    <input name="brand" placeholder="Scaretales">
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Page link</span>
+                <input name="link" placeholder="https://…">
+            </label>
+
+            <fieldset class="field">
+                <legend>Shoot <em>2027-02-01 for a day, 2027-01 for a month</em></legend>
+                <div class="row wrap">
+                    <label class="field"><span>From</span><input name="shootFrom" placeholder="2027-02-01"></label>
+                    <label class="field"><span>To</span><input name="shootTo" placeholder="2027-02-03"></label>
+                    <label class="field"><span>Backup day</span><input name="shootBackup" placeholder="2027-02-04"></label>
+                </div>
+                <label class="field shoot-note"><span>Shoot note</span><input name="shootNote" placeholder="Exact date not set yet"></label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>Next steps <em>who: a contact's name, or anyone else</em></legend>
+                <div id="stepRows" class="edit-rows"></div>
+                <button type="button" class="btn ghost small add-row" data-add="step">+ Add step</button>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>Credits <em>leave the person empty for an open role</em></legend>
+                <div id="creditRows" class="edit-rows"></div>
+                <button type="button" class="btn ghost small add-row" data-add="credit">+ Add role</button>
+            </fieldset>
+
+            <label class="field">
+                <span>Notes</span>
+                <textarea name="notes" rows="2"></textarea>
+            </label>
+
+            <datalist id="peopleList"></datalist>
+
+            <div class="modal-actions">
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+window.NETWORK_PUBLIC = true; // read-only, ratings and notes removed
+window.CONTACTS = [
+  {
+    "id": "henry-oliver",
+    "name": "Henry Oliver",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Director",
+      "Camera",
+      "Visual Effects"
+    ],
+    "locations": [
+      "Vienna",
+      "London"
+    ],
+    "phone": "+44 7834 712101",
+    "email": "henrytosmith@gmail.com",
+    "website": "henryoliverdirector.com",
+    "socials": {}
+  },
+  {
+    "id": "kennard-morris",
+    "name": "Kennard Morris",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Producer"
+    ],
+    "locations": [
+      "Vienna",
+      "Los Angeles"
+    ],
+    "phone": "+1 626 869 9143",
+    "email": "moyophotos@gmail.com",
+    "website": "",
+    "socials": {}
+  },
+  {
+    "id": "johannes-pollmann",
+    "name": "Johannes Pöllmann",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Camera",
+      "Visual Effects"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "+43 664 9115141",
+    "email": "mailme@blackhue.at",
+    "website": "blackhue.at",
+    "socials": {}
+  },
+  {
+    "id": "leonardo-chamizo",
+    "name": "Leonardo Chamizo",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Camera"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "chamizophotography.com",
+    "socials": {
+      "instagram": "@steadi_habanero"
+    }
+  },
+  {
+    "id": "david-kissinger",
+    "name": "David Kissinger",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Producer"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "teamcoco.com",
+    "socials": {
+      "instagram": "@wilburk"
+    }
+  },
+  {
+    "id": "philip-hain",
+    "name": "Philip Hain",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Director"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {
+      "instagram": "@phil_hain"
+    }
+  },
+  {
+    "id": "valerie-bonaparte",
+    "name": "Valerie Bonaparte",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Makeup Artist"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {}
+  },
+  {
+    "id": "taichi-kimura",
+    "name": "Taichi Kimura",
+    "studios": [
+      "films"
+    ],
+    "skills": [],
+    "locations": [
+      "Tokyo"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {
+      "instagram": "@taichikimura.mov"
+    }
+  },
+  {
+    "id": "andrew-kevin-walker",
+    "name": "Andrew Kevin Walker",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Script Writer"
+    ],
+    "locations": [
+      "Los Angeles"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "andrewkevinwalker.com",
+    "socials": {
+      "instagram": "@andrewkevinwalker"
+    }
+  },
+  {
+    "id": "ivan-yankouski",
+    "name": "Ivan Yankouski",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Director",
+      "Script Writer",
+      "Film Editor",
+      "Film Producer"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "tbivgamivg@gmail.com",
+    "website": "",
+    "socials": {
+      "instagram": "@ivan_yankkk"
+    }
+  },
+  {
+    "id": "gleb-hleb",
+    "name": "Gleb Hleb",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Film Director",
+      "Film Producer",
+      "Script Writer"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "glebguzhva.org",
+    "socials": {
+      "instagram": "@glebguzhva"
+    }
+  },
+  {
+    "id": "fenella-agathe-chudoba",
+    "name": "Fenella Agathe Chudoba",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Actor",
+      "Voice Actor"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {
+      "instagram": "@fenella_ch"
+    }
+  },
+  {
+    "id": "josiana",
+    "name": "Josiana",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Photographer"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "josiana.de",
+    "socials": {
+      "instagram": "@digitalj0si"
+    }
+  },
+  {
+    "id": "jessica-de-jong",
+    "name": "Jessica de Jong",
+    "studios": [
+      "films",
+      "music"
+    ],
+    "skills": [
+      "Actor",
+      "Singer"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {
+      "instagram": "@jessicayoutile"
+    }
+  },
+  {
+    "id": "hussein",
+    "name": "Hussein",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Actor"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {
+      "instagram": "@_f_xll_"
+    }
+  },
+  {
+    "id": "fabio",
+    "name": "Fabio",
+    "studios": [
+      "films"
+    ],
+    "skills": [
+      "Sound Recordist"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {}
+  },
+  {
+    "id": "simon-allmer",
+    "name": "Simon Allmer",
+    "studios": [
+      "comics",
+      "films",
+      "music"
+    ],
+    "skills": [
+      "Actor",
+      "Singer",
+      "Dancer",
+      "Script Writer",
+      "Illustrator"
+    ],
+    "locations": [
+      "Vienna"
+    ],
+    "phone": "",
+    "email": "",
+    "website": "",
+    "socials": {}
+  }
+];
+window.PROJECTS = [
+  {
+    "id": "long-ears",
+    "title": "Long Ears",
+    "studio": "films",
+    "format": "Short film",
+    "brand": "Scaretales",
+    "link": "",
+    "shoot": {
+      "from": "2027-01",
+      "to": "",
+      "backup": "",
+      "note": "Exact date not set yet"
+    },
+    "steps": [
+      {
+        "task": "Finish script",
+        "contact": "simon-allmer",
+        "done": false
+      }
+    ],
+    "credits": [
+      {
+        "role": "Leading Actor",
+        "character": "Terry",
+        "contact": "hussein"
+      },
+      {
+        "role": "Actor",
+        "character": "Long Ears",
+        "note": "female"
+      },
+      {
+        "role": "Writer",
+        "contact": "simon-allmer"
+      },
+      {
+        "role": "Director"
+      },
+      {
+        "role": "Producer"
+      },
+      {
+        "role": "Camera"
+      },
+      {
+        "role": "Sound Recordist",
+        "contact": "fabio"
+      }
+    ]
+  },
+  {
+    "id": "dont-look-the-onlooker",
+    "title": "Don't Look: The Onlooker",
+    "studio": "films",
+    "format": "Short film",
+    "brand": "",
+    "link": "https://claude.ai/artifact/KsXUChj58kRqVUhqSJ8tcR",
+    "shoot": {
+      "from": "2027-02-01",
+      "to": "2027-02-03",
+      "backup": "2027-02-04",
+      "note": ""
+    },
+    "steps": [],
+    "credits": [
+      {
+        "role": "Director",
+        "contact": "philip-hain"
+      },
+      {
+        "role": "Leading Actor",
+        "contact": "simon-allmer"
+      },
+      {
+        "role": "Actor",
+        "name": "Mira Häfele"
+      },
+      {
+        "role": "Actor",
+        "name": "Fiona Tschuwan"
+      },
+      {
+        "role": "Actor",
+        "name": "Clemens Lüer"
+      },
+      {
+        "role": "Actor",
+        "name": "Arilena Abazi"
+      },
+      {
+        "role": "Actor",
+        "name": "Alexander Röhrnbacher"
+      },
+      {
+        "role": "Actor",
+        "name": "Christopher Ritsch",
+        "note": "Also on the X for X Mas music video shoot (Dec 2026)"
+      },
+      {
+        "role": "Crew",
+        "name": "Michael Strauch"
+      },
+      {
+        "role": "Crew",
+        "name": "Alexander Pujkilovic"
+      },
+      {
+        "role": "Crew",
+        "name": "Fabio Merstallinger"
+      },
+      {
+        "role": "Crew",
+        "name": "Ingrid Adamiker",
+        "note": "Also on the X for X Mas music video shoot (Dec 2026)"
+      },
+      {
+        "role": "Crew",
+        "name": "Amy Tindl"
+      },
+      {
+        "role": "Crew",
+        "name": "Manue Gaggle"
+      },
+      {
+        "role": "Crew",
+        "name": "Romy Marian"
+      },
+      {
+        "role": "Crew",
+        "name": "Elif Koca"
+      }
+    ]
+  }
+];
+</script>
+    <script>
+// ========================================
+// Allmer Network — contact graph
+// Contacts link to the studios (or skills / locations) they belong to.
+// ========================================
+(() => {
+    'use strict';
+
+    // ---------- Constants ----------
+    // Studio names and colors match the Simon Allmer Catalog
+    const STUDIOS = [
+        { id: 'comics', name: 'Allmer Comics', color: '#ef4444' },
+        { id: 'films', name: 'Allmer Films', color: '#3b82f6' },
+        { id: 'music', name: 'Allmer Music', color: '#fbbf24' },
+        { id: 'games', name: 'Allmer Games', color: '#10b981' },
+        { id: 'journals', name: 'Allmer Journals', color: '#8b4513' }
+    ];
+    const STUDIO_BY_ID = Object.fromEntries(STUDIOS.map(s => [s.id, s]));
+
+    const SOCIALS = [
+        { key: 'instagram', label: 'Instagram', url: h => `https://instagram.com/${h}` },
+        { key: 'linkedin', label: 'LinkedIn', url: h => `https://www.linkedin.com/in/${h}` },
+        { key: 'imdb', label: 'IMDb', url: null },
+        { key: 'vimeo', label: 'Vimeo', url: h => `https://vimeo.com/${h}` },
+        { key: 'youtube', label: 'YouTube', url: h => `https://www.youtube.com/@${h}` },
+        { key: 'tiktok', label: 'TikTok', url: h => `https://www.tiktok.com/@${h}` },
+        { key: 'other', label: 'Other link', url: null }
+    ];
+
+    const NEUTRAL = '#9ca3af';
+    const LS_KEY = 'allmerNetwork.localChanges.v1';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const MODE_FIELD = { skills: 'skills', locations: 'locations' };
+    // share.html sets this: no ratings, no notes, read-only, ignores this browser's local edits
+    const PUBLIC = !!window.NETWORK_PUBLIC;
+
+    // ---------- Helpers ----------
+    const $ = sel => document.querySelector(sel);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const initials = name => name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    const splitList = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+    const toUrl = s => {
+        s = String(s || '').trim();
+        if (!s) return '';
+        return /^https?:\/\//i.test(s) ? s : 'https://' + s;
+    };
+    const displayUrl = s => String(s || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+    const telHref = p => 'tel:' + p.replace(/[^\d+]/g, '');
+    const waHref = p => 'https://wa.me/' + p.replace(/\D/g, '');
+    const slug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'contact';
+    const el = (tag, attrs = {}) => {
+        const n = document.createElementNS(SVG_NS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        return n;
+    };
+
+    function socialHref(key, val) {
+        val = String(val || '').trim();
+        if (/^https?:\/\//i.test(val) || /^[\w.-]+\.[a-z]{2,}\//i.test(val)) return toUrl(val);
+        const def = SOCIALS.find(s => s.key === key);
+        const handle = val.replace(/^@/, '');
+        return def && def.url ? def.url(handle) : toUrl(val);
+    }
+
+    function contactColors(c) {
+        const cols = c.studios.map(id => STUDIO_BY_ID[id] && STUDIO_BY_ID[id].color).filter(Boolean);
+        return cols.length ? cols : [NEUTRAL];
+    }
+
+    function normalize(c) {
+        const list = v => Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : splitList(v);
+        return {
+            id: c.id,
+            name: String(c.name || 'Unnamed').trim(),
+            studios: Array.isArray(c.studios) ? c.studios.filter(id => STUDIO_BY_ID[id]) : [],
+            skills: list(c.skills),
+            locations: list(c.locations),
+            phone: c.phone || '',
+            email: c.email || '',
+            website: c.website || '',
+            socials: c.socials && typeof c.socials === 'object' ? c.socials : {},
+            rating: PUBLIC ? null : normRating(c.rating),
+            review: PUBLIC ? '' : c.review || '',
+            notes: PUBLIC ? '' : c.notes || ''
+        };
+    }
+
+    // ---------- Ratings ----------
+    // 1–5 stars for professionalism and artistic vision; null = not rated yet
+    function normRating(v) {
+        const n = Math.round(Number(v));
+        return v !== null && v !== '' && n >= 1 && n <= 5 ? n : null;
+    }
+    const starText = r => '★'.repeat(r) + '☆'.repeat(5 - r);
+    const starsHtml = (r, cls = '') => r
+        ? `<span class="stars ${cls}" title="${r} of 5 stars" aria-label="${r} of 5 stars">${starText(r)}</span>`
+        : '';
+
+    // ---------- Projects ----------
+    // projects.js lists productions and who fills each role (see that file)
+    const str = v => String(v ?? '').trim();
+    function normalizeProject(p) {
+        const s = p.shoot && typeof p.shoot === 'object' ? p.shoot : {};
+        return {
+            id: str(p.id) || slug(p.title),
+            title: str(p.title) || 'Untitled',
+            studio: STUDIO_BY_ID[p.studio] ? p.studio : null,
+            format: str(p.format),
+            brand: str(p.brand),
+            link: str(p.link),
+            shoot: { from: str(s.from), to: str(s.to), backup: str(s.backup), note: str(s.note) },
+            steps: (Array.isArray(p.steps) ? p.steps : []).map(t => ({
+                task: str(t.task), contact: str(t.contact), name: str(t.name), done: !!t.done
+            })).filter(t => t.task),
+            credits: (Array.isArray(p.credits) ? p.credits : []).map(r => ({
+                role: str(r.role), character: str(r.character), note: str(r.note),
+                contact: str(r.contact), name: str(r.name)
+            })),
+            notes: PUBLIC ? '' : str(p.notes)
+        };
+    }
+    let projects = [];
+    const projectColor = p => p.studio ? STUDIO_BY_ID[p.studio].color : NEUTRAL;
+    const roleLabel = r => r.role + (r.character ? ` (${r.character})` : '');
+    const creditsOf = id => projects.flatMap(p => p.credits.filter(r => r.contact === id).map(r => ({ p, r })));
+    const stepsOf = id => projects.flatMap(p => p.steps.filter(t => t.contact === id && !t.done).map(t => ({ p, t })));
+
+    // Shoot dates: "2027-02-01" (a day) or "2027-01" (a month)
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function parseDate(s) {
+        const m = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(str(s));
+        return m ? { y: +m[1], m: +m[2] - 1, d: m[3] ? +m[3] : null } : null;
+    }
+    function fmtDate(s, withYear = true) {
+        const d = parseDate(s);
+        if (!d) return str(s);
+        if (d.d == null) return MONTHS_LONG[d.m] + (withYear ? ' ' + d.y : '');
+        return `${d.d} ${MONTHS[d.m]}` + (withYear ? ' ' + d.y : '');
+    }
+    function fmtShoot(sh, short = false) {
+        const a = parseDate(sh.from), b = parseDate(sh.to);
+        let out = '';
+        if (a && b && a.d != null && b.d != null && a.y === b.y && a.m === b.m) out = `${a.d}–${b.d} ${MONTHS[a.m]} ${a.y}`;
+        else if (a && b) out = `${fmtDate(sh.from, a.y !== b.y)} – ${fmtDate(sh.to)}`;
+        else if (sh.from) out = fmtDate(sh.from);
+        if (short) return a ? (a.d == null ? `${MONTHS[a.m]} ${a.y}` : out) : '';
+        if (sh.backup) out += `${out ? ', ' : ''}backup ${fmtDate(sh.backup, !a || parseDate(sh.backup)?.y !== a.y)}`;
+        return out;
+    }
+    const shootKey = p => p.shoot.from || '9999';
+
+    function wrapWords(text, max) {
+        const lines = [];
+        text.split(/\s+/).forEach(w => {
+            const last = lines[lines.length - 1];
+            if (last && (last + ' ' + w).length <= max) lines[lines.length - 1] = last + ' ' + w;
+            else lines.push(w);
+        });
+        return lines.slice(0, 3);
+    }
+
+    // ---------- Storage ----------
+    // contacts.js is the base list. Edits made in the app are layered on top
+    // (kept in this browser) until exported back into contacts.js.
+    const baseContacts = (window.CONTACTS || []).map(normalize);
+    const baseById = new Map(baseContacts.map(c => [c.id, c]));
+    // projects.js works the same way, in its own layer
+    const baseProjects = (window.PROJECTS || []).map(normalizeProject);
+    const baseProjectById = new Map(baseProjects.map(p => [p.id, p]));
+    let local = loadLocal();
+
+    function loadLocal() {
+        const empty = () => ({ upserts: {}, deleted: [] });
+        if (PUBLIC) return { ...empty(), projects: empty() };
+        let v = null;
+        try { v = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { /* storage unavailable */ }
+        if (!v || !v.upserts || !Array.isArray(v.deleted)) v = empty();
+        if (!v.projects || !v.projects.upserts || !Array.isArray(v.projects.deleted)) v.projects = empty();
+        return v;
+    }
+
+    function saveLocal() {
+        if (PUBLIC) return;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(local)); } catch (e) { /* storage unavailable */ }
+        updateLocalBar();
+    }
+
+    // Drop local changes that contacts.js / projects.js already contain (after an export + replace)
+    function pruneLayer(layer, baseMap, norm) {
+        for (const id of Object.keys(layer.upserts)) {
+            const base = baseMap.get(id);
+            if (base && JSON.stringify(base) === JSON.stringify(norm(layer.upserts[id]))) delete layer.upserts[id];
+        }
+        layer.deleted = layer.deleted.filter(id => baseMap.has(id));
+    }
+    function pruneLocal() {
+        pruneLayer(local, baseById, normalize);
+        pruneLayer(local.projects, baseProjectById, normalizeProject);
+        saveLocal();
+    }
+
+    function merged(base, baseMap, layer, norm) {
+        const deleted = new Set(layer.deleted);
+        const out = [];
+        base.forEach(x => {
+            if (deleted.has(x.id)) return;
+            out.push(layer.upserts[x.id] ? norm(layer.upserts[x.id]) : x);
+        });
+        Object.values(layer.upserts).forEach(x => {
+            if (!baseMap.has(x.id) && !deleted.has(x.id)) out.push(norm(x));
+        });
+        return out;
+    }
+
+    const getContacts = () => merged(baseContacts, baseById, local, normalize).sort((a, b) => a.name.localeCompare(b.name));
+    const getProjects = () => merged(baseProjects, baseProjectById, local.projects, normalizeProject)
+        .sort((a, b) => shootKey(a).localeCompare(shootKey(b)) || a.title.localeCompare(b.title));
+
+    const contactChangeCount = () => Object.keys(local.upserts).length + local.deleted.length;
+    const projectChangeCount = () => Object.keys(local.projects.upserts).length + local.projects.deleted.length;
+    const localChangeCount = () => contactChangeCount() + projectChangeCount();
+
+    // ---------- State ----------
+    const state = {
+        mode: 'studios',
+        search: '',
+        hiddenStudios: new Set(),
+        minRating: 0, // 0 = show all; otherwise hide rated contacts below this (unrated stay)
+        showUnprojected: false, // Projects view: show contacts who are in no project
+        selected: null, // { type: 'contact' | 'hub', id }
+        hover: null
+    };
+
+    let contacts = [];
+    let hubs = [];
+    let nodes = [];
+    let links = [];
+    const nodeById = new Map();
+    const posMemory = new Map();
+    const view = { x: 0, y: 0, k: 1 };
+    let viewTarget = null;
+    let alpha = 1;
+    let autoFit = true;
+
+    const svg = $('#graph');
+    const viewport = $('#viewport');
+    const linksLayer = $('#links');
+    const nodesLayer = $('#nodes');
+
+    // ---------- Graph model ----------
+    function buildHubs() {
+        if (state.mode === 'studios') {
+            const hs = STUDIOS.map(s => ({
+                key: 'studios:' + s.id, label: s.name, color: s.color, studio: s.id,
+                members: contacts.filter(c => c.studios.includes(s.id))
+            }));
+            const none = contacts.filter(c => !c.studios.length);
+            if (none.length) hs.push({ key: 'studios:none', label: 'No studio', color: NEUTRAL, members: none, unassigned: true });
+            return hs;
+        }
+        if (state.mode === 'projects') {
+            const hs = projects.map(p => {
+                const ids = new Set(p.credits.map(r => r.contact).filter(Boolean));
+                return {
+                    key: 'projects:' + p.id, label: p.title, color: projectColor(p), project: p,
+                    members: contacts.filter(c => ids.has(c.id))
+                };
+            });
+            const inAny = new Set(projects.flatMap(p => p.credits.map(r => r.contact)).filter(Boolean));
+            const none = contacts.filter(c => !inAny.has(c.id));
+            if (none.length && state.showUnprojected) hs.push({ key: 'projects:none', label: 'Not in a project', color: NEUTRAL, members: none, unassigned: true });
+            return hs;
+        }
+        const field = MODE_FIELD[state.mode];
+        const map = new Map();
+        const none = [];
+        contacts.forEach(c => {
+            if (!c[field].length) { none.push(c); return; }
+            const seen = new Set();
+            c[field].forEach(v => {
+                const k = fold(v);
+                if (seen.has(k)) return;
+                seen.add(k);
+                if (!map.has(k)) map.set(k, { key: state.mode + ':' + k, label: v, color: '#ffffff', members: [] });
+                map.get(k).members.push(c);
+            });
+        });
+        const hs = [...map.values()].sort((a, b) => b.members.length - a.members.length || a.label.localeCompare(b.label));
+        if (none.length) {
+            hs.push({
+                key: state.mode + ':none', label: state.mode === 'skills' ? 'No skills listed' : 'No location',
+                color: NEUTRAL, members: none, unassigned: true
+            });
+        }
+        return hs;
+    }
+
+    const hubRadius = h => h.project ? 46 : state.mode === 'studios' ? 40 : 14 + 4 * Math.sqrt(h.members.length);
+    const ringRadius = n => state.mode === 'studios' || state.mode === 'projects' ? 270 : Math.max(200, n * 20);
+
+    // Placement for a new (non-hub) node: near the average of its hubs
+    function place(n, myHubs) {
+        const prev = posMemory.get(n.id);
+        if (prev) { n.x = prev.x; n.y = prev.y; return; }
+        const cx = myHubs.reduce((s, h) => s + h.tx, 0) / (myHubs.length || 1);
+        const cy = myHubs.reduce((s, h) => s + h.ty, 0) / (myHubs.length || 1);
+        n.x = cx * 0.8 + (Math.random() - 0.5) * 80;
+        n.y = cy * 0.8 + (Math.random() - 0.5) * 80;
+    }
+
+    function rebuild() {
+        contacts = getContacts();
+        projects = getProjects();
+        hubs = buildHubs();
+        nodes = [];
+        links = [];
+        nodeById.clear();
+
+        const R = ringRadius(hubs.length);
+        hubs.forEach((h, i) => {
+            const a = (i / hubs.length) * Math.PI * 2 - Math.PI / 2;
+            const n = { id: h.key, type: 'hub', hub: h, tx: Math.cos(a) * R, ty: Math.sin(a) * R, vx: 0, vy: 0, r: hubRadius(h) };
+            const prev = posMemory.get(n.id);
+            n.x = prev ? prev.x : n.tx * 0.2;
+            n.y = prev ? prev.y : n.ty * 0.2;
+            nodes.push(n);
+            nodeById.set(n.id, n);
+        });
+
+        contacts.forEach(c => {
+            const id = 'contact:' + c.id;
+            const myHubs = nodes.filter(n => n.type === 'hub' && n.hub.members.includes(c));
+            if (state.mode === 'projects' && !myHubs.length) return; // hidden until shown from the legend
+            const n = { id, type: 'contact', contact: c, hubs: myHubs, vx: 0, vy: 0, r: 20 };
+            place(n, myHubs);
+            nodes.push(n);
+            nodeById.set(id, n);
+            myHubs.forEach(h => links.push({ s: n, t: h, color: state.mode === 'studios' || h.hub.project ? h.hub.color : contactColors(c)[0] }));
+        });
+
+        // Projects view: roles not filled by a contact (open, or someone outside the network)
+        if (state.mode === 'projects') {
+            const ids = new Set(contacts.map(c => c.id));
+            hubs.filter(h => h.project).forEach(h => {
+                const hn = nodeById.get(h.key);
+                h.project.credits.forEach((r, i) => {
+                    if (r.contact && ids.has(r.contact)) return;
+                    const n = { id: `role:${h.project.id}:${i}`, type: 'role', credit: r, project: h.project, hubs: [hn], vx: 0, vy: 0, r: 17 };
+                    place(n, [hn]);
+                    nodes.push(n);
+                    nodeById.set(n.id, n);
+                    links.push({ s: n, t: hn, color: r.name ? NEUTRAL : h.color, dashed: !r.name });
+                });
+            });
+        }
+
+        if (state.selected && !nodeById.has(state.selected.id) && !selectedContact()) state.selected = null;
+        alpha = 1;
+        renderGraph();
+        renderLegend();
+        renderPanel();
+        applyClasses();
+    }
+
+    // ---------- Simulation ----------
+    function tick() {
+        if (alpha < 0.004) return false;
+        const n = nodes.length;
+
+        // Repulsion + collision
+        for (let i = 0; i < n; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < n; j++) {
+                const b = nodes[j];
+                if (a.type === 'hub' && b.type === 'hub') continue;
+                let dx = b.x - a.x, dy = b.y - a.y;
+                let d2 = dx * dx + dy * dy;
+                if (d2 < 0.01) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = dx * dx + dy * dy; }
+                const d = Math.sqrt(d2);
+                const f = (2600 / d2) * alpha;
+                const ux = dx / d, uy = dy / d;
+                a.vx -= ux * f; a.vy -= uy * f;
+                b.vx += ux * f; b.vy += uy * f;
+
+                const minD = a.r + b.r + (a.type !== 'hub' && b.type !== 'hub' ? 46 : 26);
+                if (d < minD) {
+                    const push = (minD - d) * 0.25;
+                    if (a.type !== 'hub' && !a.fixed) { a.x -= ux * push; a.y -= uy * push; }
+                    if (b.type !== 'hub' && !b.fixed) { b.x += ux * push; b.y += uy * push; }
+                }
+            }
+        }
+
+        // Springs between contacts and their hubs
+        links.forEach(l => {
+            const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y;
+            const d = Math.sqrt(dx * dx + dy * dy) || 1;
+            const L = l.t.r + (l.t.hub && l.t.hub.project ? 100 : 75);
+            const f = (d - L) * 0.05 * alpha;
+            l.s.vx += (dx / d) * f;
+            l.s.vy += (dy / d) * f;
+        });
+
+        nodes.forEach(nd => {
+            if (nd.type === 'hub') {
+                if (!nd.fixed) {
+                    nd.x += (nd.tx - nd.x) * 0.12;
+                    nd.y += (nd.ty - nd.y) * 0.12;
+                }
+            } else if (!nd.fixed) {
+                if (!nd.hubs.length) { nd.vx -= nd.x * 0.004 * alpha; nd.vy -= nd.y * 0.004 * alpha; }
+                nd.vx *= 0.6; nd.vy *= 0.6;
+                nd.x += nd.vx; nd.y += nd.vy;
+            }
+            nd.vx = nd.fixed ? 0 : nd.vx;
+            nd.vy = nd.fixed ? 0 : nd.vy;
+            posMemory.set(nd.id, { x: nd.x, y: nd.y });
+        });
+
+        alpha *= 0.985;
+        if (autoFit && alpha < 0.05) { autoFit = false; fit(true); }
+        return true;
+    }
+
+    // ---------- Rendering ----------
+    function arcPath(r, a0, a1) {
+        const large = a1 - a0 > Math.PI ? 1 : 0;
+        return `M ${r * Math.cos(a0)} ${r * Math.sin(a0)} A ${r} ${r} 0 ${large} 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)}`;
+    }
+
+    function renderGraph() {
+        linksLayer.textContent = '';
+        nodesLayer.textContent = '';
+
+        links.forEach(l => {
+            l.el = el('line', { class: 'link', stroke: l.color });
+            if (l.dashed) l.el.setAttribute('stroke-dasharray', '4 4');
+            linksLayer.appendChild(l.el);
+        });
+
+        // Hubs first so contacts draw on top
+        nodes.filter(n => n.type === 'hub').forEach(n => {
+            const g = el('g', { class: 'node hub', 'data-id': n.id, tabindex: 0 });
+            const h = n.hub;
+            if (h.project) {
+                // Project: dark disc with a ring and title in the medium's color
+                g.appendChild(el('circle', { r: n.r, fill: '#15151d', stroke: h.color, 'stroke-width': 3, filter: 'url(#glow)' }));
+                const lines = wrapWords(h.label, 12);
+                const fmt = el('text', { class: 'hub-label', 'text-anchor': 'middle', y: -4 - (lines.length - 1) * 7, 'font-size': 8, opacity: 0.65 });
+                fmt.textContent = h.project.format || 'Project';
+                g.appendChild(fmt);
+                lines.forEach((line, i) => {
+                    const t = el('text', { class: 'hub-label project-title', 'text-anchor': 'middle', y: 12 + (i - (lines.length - 1) / 2) * 14, 'font-size': 13, style: `fill:${h.color}` });
+                    t.textContent = line;
+                    g.appendChild(t);
+                });
+                const when = fmtShoot(h.project.shoot, true);
+                if (when) {
+                    const d = el('text', { class: 'hub-label project-date', 'text-anchor': 'middle', y: n.r + 18 });
+                    d.textContent = when;
+                    g.appendChild(d);
+                }
+            } else if (state.mode === 'studios' && !h.unassigned) {
+                g.appendChild(el('circle', { r: n.r, fill: h.color, filter: 'url(#glow)', opacity: 0.92 }));
+                const [first, ...rest] = h.label.split(' ');
+                const t1 = el('text', { class: 'hub-label', 'text-anchor': 'middle', y: -4, 'font-size': 9, opacity: 0.8 });
+                t1.textContent = first;
+                const t2 = el('text', { class: 'hub-label', 'text-anchor': 'middle', y: 11, 'font-size': 13 });
+                t2.textContent = rest.join(' ');
+                g.append(t1, t2);
+            } else {
+                g.appendChild(el('circle', {
+                    r: n.r,
+                    fill: h.unassigned ? 'rgba(156,163,175,0.12)' : 'rgba(255,255,255,0.14)',
+                    stroke: h.unassigned ? NEUTRAL : 'rgba(255,255,255,0.7)',
+                    'stroke-width': 1.5,
+                    'stroke-dasharray': h.unassigned ? '4 4' : 'none',
+                    filter: h.unassigned ? 'none' : 'url(#glow)'
+                }));
+                const count = el('text', { class: 'hub-label', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 12 });
+                count.textContent = h.members.length;
+                const label = el('text', { class: 'hub-label', 'text-anchor': 'middle', y: n.r + 16 });
+                label.textContent = h.label;
+                g.append(count, label);
+            }
+            const title = el('title');
+            title.textContent = `${h.label} — ${h.members.length} contact${h.members.length === 1 ? '' : 's'}`;
+            g.appendChild(title);
+            n.el = g;
+            nodesLayer.appendChild(g);
+        });
+
+        nodes.filter(n => n.type === 'contact').forEach(n => {
+            const c = n.contact;
+            const g = el('g', { class: 'node contact', 'data-id': n.id, tabindex: 0 });
+            const colors = contactColors(c);
+            const ringR = 19;
+            if (colors.length === 1) {
+                g.appendChild(el('circle', { r: ringR, fill: 'none', stroke: colors[0], 'stroke-width': 3.5 }));
+            } else {
+                const seg = (Math.PI * 2) / colors.length;
+                const gap = 0.12;
+                colors.forEach((col, i) => {
+                    const a0 = -Math.PI / 2 + i * seg + gap / 2;
+                    g.appendChild(el('path', { d: arcPath(ringR, a0, a0 + seg - gap), fill: 'none', stroke: col, 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+                });
+            }
+            g.appendChild(el('circle', { class: 'contact-core', r: 15.5, fill: '#15151d' }));
+            const ini = el('text', { class: 'contact-initials', 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+            ini.textContent = initials(c.name);
+            const name = el('text', { class: 'contact-name', 'text-anchor': 'middle', y: 37 });
+            name.textContent = c.name;
+            g.append(ini, name);
+            if (c.rating) {
+                const st = el('text', { class: 'contact-stars', 'text-anchor': 'middle', y: -27 });
+                st.textContent = starText(c.rating);
+                g.appendChild(st);
+            }
+            const sub = c.skills.slice(0, 2).join(' · ');
+            if (sub) {
+                const s = el('text', { class: 'contact-sub', 'text-anchor': 'middle', y: 51 });
+                s.textContent = sub.length > 34 ? sub.slice(0, 33) + '…' : sub;
+                g.appendChild(s);
+            }
+            n.el = g;
+            nodesLayer.appendChild(g);
+        });
+
+        nodes.filter(n => n.type === 'role').forEach(n => {
+            const r = n.credit;
+            const open = !r.name;
+            // Open role: dashed "?"; someone outside the network: grey (temporary colleague)
+            const g = el('g', { class: 'node role ' + (open ? 'open' : 'guest'), 'data-id': n.id, tabindex: 0 });
+            g.appendChild(el('circle', {
+                r: n.r, fill: '#15151d',
+                stroke: NEUTRAL, 'stroke-width': open ? 1.5 : 2.5, 'stroke-opacity': open ? 1 : 0.7,
+                'stroke-dasharray': open ? '3 3' : 'none'
+            }));
+            const ini = el('text', { class: 'contact-initials', 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+            ini.textContent = open ? '?' : initials(r.name);
+            const name = el('text', { class: 'contact-name ' + (open ? 'open-role' : 'guest-name'), 'text-anchor': 'middle', y: 34 });
+            name.textContent = open ? 'Open' : r.name;
+            const sub = el('text', { class: 'contact-sub', 'text-anchor': 'middle', y: 48 });
+            sub.textContent = roleLabel(r);
+            const title = el('title');
+            title.textContent = `${n.project.title}: ${roleLabel(r)} — ${open ? 'open role' : r.name}`;
+            g.append(ini, name, sub, title);
+            n.el = g;
+            nodesLayer.appendChild(g);
+        });
+
+        updatePositions();
+    }
+
+    function updatePositions() {
+        links.forEach(l => {
+            l.el.setAttribute('x1', l.s.x);
+            l.el.setAttribute('y1', l.s.y);
+            l.el.setAttribute('x2', l.t.x);
+            l.el.setAttribute('y2', l.t.y);
+        });
+        nodes.forEach(n => n.el.setAttribute('transform', `translate(${n.x},${n.y})`));
+    }
+
+    function applyView() {
+        viewport.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
+    }
+
+    // ---------- Filtering & highlight ----------
+    function matchesSearch(c) {
+        if (!state.search) return true;
+        const hay = fold([
+            c.name, c.skills.join(' '), c.locations.join(' '), c.email, c.phone, c.website, c.notes, c.review,
+            c.studios.map(id => STUDIO_BY_ID[id].name).join(' '), Object.values(c.socials).join(' '),
+            creditsOf(c.id).map(({ p, r }) => `${p.title} ${p.brand} ${roleLabel(r)}`).join(' ')
+        ].join(' '));
+        return fold(state.search).split(/\s+/).every(term => hay.includes(term));
+    }
+
+    // Placeholder roles in the Projects view (open or filled by someone outside the network)
+    function roleVisible(n) {
+        if (n.project.studio && state.hiddenStudios.has(n.project.studio)) return false;
+        if (!state.search) return true;
+        const hay = fold([n.credit.name, roleLabel(n.credit), n.credit.note, n.project.title, n.project.brand, n.credit.name ? '' : 'open'].join(' '));
+        return fold(state.search).split(/\s+/).every(term => hay.includes(term));
+    }
+
+    function passesStudioFilter(c) {
+        if (!state.hiddenStudios.size) return true;
+        if (!c.studios.length) return !state.hiddenStudios.has('none');
+        return c.studios.some(id => !state.hiddenStudios.has(id));
+    }
+
+    // Unrated contacts always pass; rated ones must meet the minimum
+    const passesRatingFilter = c => !state.minRating || !c.rating || c.rating >= state.minRating;
+
+    const isVisible = c => matchesSearch(c) && passesStudioFilter(c) && passesRatingFilter(c);
+    const filtering = () => !!state.search || state.hiddenStudios.size > 0 || state.minRating > 0;
+
+    function neighbours(id) {
+        const set = new Set([id]);
+        links.forEach(l => {
+            if (l.s.id === id) set.add(l.t.id);
+            if (l.t.id === id) set.add(l.s.id);
+        });
+        return set;
+    }
+
+    function applyClasses() {
+        const focusId = state.hover || (state.selected && state.selected.id);
+        const related = focusId && nodeById.has(focusId) ? neighbours(focusId) : null;
+        const visible = new Set(nodes.filter(n => n.type === 'contact' && isVisible(n.contact)).map(n => n.id));
+
+        const visibleRoles = new Set(nodes.filter(n => n.type === 'role' && roleVisible(n)).map(n => n.id));
+
+        nodes.forEach(n => {
+            let dim;
+            if (n.type === 'contact') {
+                dim = !visible.has(n.id) || (related && !related.has(n.id));
+            } else if (n.type === 'role') {
+                dim = !visibleRoles.has(n.id) || (related && !related.has(n.id));
+            } else {
+                const hasVisible = n.hub.members.some(c => visible.has('contact:' + c.id)) ||
+                    (n.hub.project && nodes.some(m => m.type === 'role' && m.project === n.hub.project && visibleRoles.has(m.id)));
+                dim = (filtering() && !hasVisible) || (related && !related.has(n.id));
+            }
+            n.el.classList.toggle('dim', !!dim);
+            n.el.classList.toggle('selected', !!state.selected && state.selected.id === n.id);
+        });
+
+        links.forEach(l => {
+            const dim = l.s.el.classList.contains('dim') || l.t.el.classList.contains('dim');
+            l.el.classList.toggle('dim', dim);
+            l.el.classList.toggle('hl', !!focusId && !dim && (l.s.id === focusId || l.t.id === focusId));
+        });
+    }
+
+    // ---------- Legend ----------
+    function renderLegend() {
+        const counts = STUDIOS.map(s => ({ ...s, count: contacts.filter(c => c.studios.includes(s.id)).length }));
+        const none = contacts.filter(c => !c.studios.length).length;
+        let html = '<div class="legend-title">Studios</div>';
+        counts.forEach(s => {
+            html += `<button class="legend-item ${state.hiddenStudios.has(s.id) ? 'off' : ''}" data-studio="${s.id}" title="Show / hide ${esc(s.name)}">
+                <span class="dot" style="background:${s.color}"></span>${esc(s.name)}<span class="count">${s.count}</span></button>`;
+        });
+        if (none) {
+            html += `<button class="legend-item ${state.hiddenStudios.has('none') ? 'off' : ''}" data-studio="none">
+                <span class="dot" style="background:${NEUTRAL}"></span>No studio<span class="count">${none}</span></button>`;
+        }
+        if (state.mode === 'projects') {
+            const inAny = new Set(projects.flatMap(p => p.credits.map(r => r.contact)).filter(Boolean));
+            const n = contacts.filter(c => !inAny.has(c.id)).length;
+            html += `<div class="legend-title legend-gap">Projects view</div>
+                <button class="legend-item ${state.showUnprojected ? '' : 'off'}" data-toggle="unprojected" title="${state.showUnprojected ? 'Hide' : 'Show'} contacts who are not in a project">
+                    <span class="dot dashed"></span>Not in a project<span class="count">${n}</span></button>`;
+        }
+        const m = state.minRating;
+        if (!PUBLIC) html += `<div class="legend-title legend-gap">Minimum rating</div>
+            <div class="star-filter" role="group" aria-label="Minimum rating">
+                ${[1, 2, 3, 4, 5].map(n => `<button class="star-btn ${n <= m ? 'on' : ''}" data-min="${n}" title="${n === m ? 'Show all ratings' : `Hide contacts rated below ${n} star${n === 1 ? '' : 's'}`}">★</button>`).join('')}
+                <span class="star-filter-label">${m ? `${m}+` : 'All'}</span>
+            </div>
+            ${m ? '<div class="legend-hint">Unrated contacts stay visible</div>' : ''}`;
+        $('#legend').innerHTML = html;
+    }
+
+    $('#legend').addEventListener('click', e => {
+        if (e.target.closest('[data-toggle="unprojected"]')) {
+            state.showUnprojected = !state.showUnprojected;
+            autoFit = true;
+            rebuild();
+            return;
+        }
+        const sb = e.target.closest('[data-min]');
+        if (sb) {
+            const n = Number(sb.dataset.min);
+            state.minRating = state.minRating === n ? 0 : n;
+            renderLegend();
+            renderPanel();
+            applyClasses();
+            return;
+        }
+        const b = e.target.closest('[data-studio]');
+        if (!b) return;
+        const id = b.dataset.studio;
+        state.hiddenStudios.has(id) ? state.hiddenStudios.delete(id) : state.hiddenStudios.add(id);
+        renderLegend();
+        renderPanel();
+        applyClasses();
+    });
+
+    // ---------- Side panel ----------
+    function avatarStyle(c) {
+        const cols = contactColors(c);
+        if (cols.length === 1) return `background:${cols[0]}`;
+        const step = 100 / cols.length;
+        return `background:conic-gradient(${cols.map((col, i) => `${col} ${i * step}% ${(i + 1) * step}%`).join(',')})`;
+    }
+
+    function dirItem(c) {
+        const sub = [c.skills.join(', '), c.locations.join(', ')].filter(Boolean).join(' — ');
+        return `<button class="dir-item" data-action="select-contact" data-id="${esc(c.id)}">
+            <span class="avatar" style="${avatarStyle(c)}"><span>${esc(initials(c.name))}</span></span>
+            <span class="who"><strong>${esc(c.name)}${starsHtml(c.rating, 'small')}</strong><small>${esc(sub || 'No details yet')}</small></span>
+        </button>`;
+    }
+
+    function renderPanel() {
+        const body = $('#panelBody');
+        const sel = state.selected;
+
+        if (sel && sel.type === 'contact') {
+            body.innerHTML = contactDetails(selectedContact());
+            return;
+        }
+
+        if (sel && sel.type === 'hub' && nodeById.get(sel.id).hub.project) {
+            body.innerHTML = projectDetails(nodeById.get(sel.id).hub.project);
+            return;
+        }
+
+        if (sel && sel.type === 'hub') {
+            const h = nodeById.get(sel.id).hub;
+            const list = h.members.filter(isVisible);
+            body.innerHTML = `
+                <button class="back-link" data-action="back">← All contacts</button>
+                <div class="panel-head">
+                    <div>
+                        <h2>${esc(h.label)}</h2>
+                        <p class="muted">${h.members.length} contact${h.members.length === 1 ? '' : 's'}</p>
+                    </div>
+                    <button class="icon-btn" data-action="back" aria-label="Close">&times;</button>
+                </div>
+                <div class="directory">${list.map(dirItem).join('') || '<p class="empty">No contacts match the current filter.</p>'}</div>`;
+            return;
+        }
+
+        const list = contacts.filter(isVisible);
+        const projectList = state.mode === 'projects'
+            ? `<div class="panel-head">
+                   <div><h2>Projects</h2><p class="muted">${projects.length} project${projects.length === 1 ? '' : 's'}</p></div>
+                   <button class="btn small" data-action="new-project">+ Project</button>
+               </div>
+               <div class="directory project-list">${projects.map(projectItem).join('') || '<p class="empty">No projects yet. Press “+ Project” to add one.</p>'}</div>
+               <div class="panel-gap"></div>`
+            : '';
+        body.innerHTML = projectList + `
+            <div class="panel-head">
+                <div>
+                    <h2>Directory</h2>
+                    <p class="muted">${filtering() ? `${list.length} of ${contacts.length}` : contacts.length} contact${contacts.length === 1 ? '' : 's'}</p>
+                </div>
+            </div>
+            <div class="directory">${list.map(dirItem).join('') || `<p class="empty">${contacts.length ? 'No contacts match.' : 'No contacts yet. Press “+ Contact” to add one.'}</p>`}</div>`;
+    }
+
+    const contactById = id => contacts.find(c => c.id === id);
+    const filledCount = p => p.credits.filter(r => (r.contact && contactById(r.contact)) || r.name).length;
+
+    // A person on a project: a contact (clickable), someone outside the network (grey), or open
+    function personHtml(x, withStars = true) {
+        const c = x.contact && contactById(x.contact);
+        if (c) {
+            return `<button class="credit-person" data-action="select-contact" data-id="${esc(c.id)}">
+                <span class="avatar small" style="${avatarStyle(c)}"><span>${esc(initials(c.name))}</span></span>${esc(c.name)}${withStars ? starsHtml(c.rating, 'small') : ''}</button>`;
+        }
+        if (x.name) {
+            return `<span class="credit-person guest" title="Not in the network — temporary colleague"><span class="avatar small outside"><span>${esc(initials(x.name))}</span></span>${esc(x.name)}</span>`;
+        }
+        return `<span class="credit-person open"><span class="avatar small open"><span>?</span></span>Open</span>`;
+    }
+
+    function projectItem(p) {
+        const open = p.steps.filter(t => !t.done).length;
+        const sub = [fmtShoot(p.shoot, true) || 'Date not set', p.format, p.brand,
+            `${filledCount(p)}/${p.credits.length} roles`, open ? `${open} step${open === 1 ? '' : 's'} to do` : ''].filter(Boolean).join(' · ');
+        return `<button class="dir-item" data-action="select-hub" data-mode="projects" data-key="${esc(p.id)}">
+            <span class="avatar project-avatar" style="background:${projectColor(p)}"><span>${esc(initials(p.title))}</span></span>
+            <span class="who"><strong style="color:${projectColor(p)}">${esc(p.title)}</strong><small>${esc(sub)}</small></span>
+        </button>`;
+    }
+
+    function projectDetails(p) {
+        const color = projectColor(p);
+        const studio = p.studio ? STUDIO_BY_ID[p.studio] : null;
+        const rows = p.credits.map(r => `<div class="credit">
+                <div class="credit-role">${esc(r.role)}${r.character ? `<span class="character">as ${esc(r.character)}</span>` : ''}${r.note ? `<span class="credit-note">${esc(r.note)}</span>` : ''}</div>
+                ${personHtml(r)}
+            </div>`).join('');
+        const filled = filledCount(p);
+        const todo = p.steps.filter(t => !t.done);
+        const steps = p.steps.map(t => `<div class="credit step ${t.done ? 'done' : ''}">
+                <div class="credit-role"><span class="step-task">${t.done ? '✓ ' : ''}${esc(t.task)}</span></div>
+                ${t.contact || t.name ? personHtml(t, false) : '<span class="credit-person open">Unassigned</span>'}
+            </div>`).join('');
+        const shoot = fmtShoot(p.shoot);
+
+        return `
+            <button class="back-link" data-action="back">← All projects</button>
+            <div class="panel-head">
+                <div>
+                    <p class="eyebrow">${esc(p.format || 'Project')}</p>
+                    <h2 style="color:${color}">${esc(p.title)}</h2>
+                </div>
+                <button class="icon-btn" data-action="back" aria-label="Close">&times;</button>
+            </div>
+            <div class="chips">
+                ${studio ? `<button class="chip studio" style="background:${studio.color}33;border-color:${studio.color}" data-action="select-hub" data-mode="studios" data-key="${studio.id}">
+                    <span class="dot" style="background:${studio.color}"></span>${esc(studio.name)}</button>` : ''}
+                ${p.brand ? `<span class="chip brand">${esc(p.brand)}</span>` : ''}
+            </div>
+            ${p.brand ? `<p class="muted brand-line">Part of the ${esc(p.brand)} brand.</p>` : ''}
+            <h3>Shoot</h3>
+            <p class="shoot-line">${shoot ? esc(shoot) : '<span class="muted">Date not set</span>'}</p>
+            ${p.shoot.note ? `<p class="muted">${esc(p.shoot.note)}</p>` : ''}
+            ${p.link ? `<div class="contact-lines link-line"><a class="line-link" href="${esc(toUrl(p.link))}" target="_blank" rel="noopener"><span class="kind">Page</span>${esc(displayUrl(p.link))}</a></div>` : ''}
+            <h3>Next steps ${p.steps.length ? `<span class="h3-count">${todo.length} to do</span>` : ''}</h3>
+            <div class="credits">${steps || '<p class="empty">Nothing listed.</p>'}</div>
+            <h3>Credits <span class="h3-count">${filled} of ${p.credits.length} filled</span></h3>
+            <div class="credits">${rows || '<p class="empty">No roles listed yet.</p>'}</div>
+            ${p.notes ? `<h3>Notes</h3><p class="notes">${esc(p.notes)}</p>` : ''}
+            <div class="panel-actions">
+                <button class="btn" data-action="edit-project" data-id="${esc(p.id)}">Edit</button>
+                <button class="btn danger" data-action="delete-project" data-id="${esc(p.id)}">Delete</button>
+            </div>`;
+    }
+
+    function contactDetails(c) {
+        const studioChips = c.studios.map(id => {
+            const s = STUDIO_BY_ID[id];
+            return `<button class="chip studio" style="background:${s.color}33;border-color:${s.color}" data-action="select-hub" data-mode="studios" data-key="${id}">
+                <span class="dot" style="background:${s.color}"></span>${esc(s.name)}</button>`;
+        }).join('');
+
+        const tagChips = (vals, mode) => vals.map(v =>
+            `<button class="chip" data-action="select-hub" data-mode="${mode}" data-key="${esc(fold(v))}">${esc(v)}</button>`).join('');
+
+        const lines = [];
+        if (c.phone) {
+            lines.push(`<a class="line-link" href="${esc(telHref(c.phone))}"><span class="kind">Phone</span>${esc(c.phone)}</a>`);
+            if (c.phone.trim().startsWith('+')) {
+                lines.push(`<a class="line-link" href="${esc(waHref(c.phone))}" target="_blank" rel="noopener"><span class="kind">WhatsApp</span>Message</a>`);
+            }
+        }
+        if (c.email) lines.push(`<a class="line-link" href="mailto:${esc(c.email)}"><span class="kind">Email</span>${esc(c.email)}</a>`);
+        if (c.website) lines.push(`<a class="line-link" href="${esc(toUrl(c.website))}" target="_blank" rel="noopener"><span class="kind">Website</span>${esc(displayUrl(c.website))}</a>`);
+
+        const socials = SOCIALS.filter(s => c.socials[s.key]).map(s =>
+            `<a class="line-link" href="${esc(socialHref(s.key, c.socials[s.key]))}" target="_blank" rel="noopener"><span class="kind">${esc(s.label)}</span>${esc(displayUrl(c.socials[s.key]))}</a>`);
+
+        return `
+            <button class="back-link" data-action="back">← All contacts</button>
+            <div class="panel-head">
+                <div>
+                    <h2>${esc(c.name)}</h2>
+                    ${c.locations.length ? `<p class="muted">${esc(c.locations.join(' · '))}</p>` : ''}
+                </div>
+                <button class="icon-btn" data-action="back" aria-label="Close">&times;</button>
+            </div>
+            ${studioChips ? `<div class="chips">${studioChips}</div>` : '<p class="muted">Not assigned to a studio yet.</p>'}
+            ${PUBLIC ? '' : `<h3>Rating</h3>
+            ${c.rating
+                ? `<div class="rating">${starsHtml(c.rating, 'large')}<span class="muted">${c.rating}/5</span></div>${c.review ? `<p class="notes review">${esc(c.review)}</p>` : ''}`
+                : `<p class="muted">Not rated yet.</p>${c.review ? `<p class="notes review">${esc(c.review)}</p>` : ''}`}`}
+            ${(() => {
+                const cr = creditsOf(c.id);
+                const todo = stepsOf(c.id);
+                return (cr.length ? `<h3>Projects</h3><div class="contact-lines">${cr.map(({ p, r }) =>
+                    `<button class="line-link credit-link" data-action="select-hub" data-mode="projects" data-key="${esc(p.id)}">
+                        <span class="kind" style="color:${projectColor(p)}">${esc(p.title)}</span>${esc(roleLabel(r))}</button>`).join('')}</div>` : '') +
+                    (todo.length ? `<h3>To do</h3><div class="contact-lines">${todo.map(({ p, t }) =>
+                    `<button class="line-link credit-link" data-action="select-hub" data-mode="projects" data-key="${esc(p.id)}">
+                        <span class="kind" style="color:${projectColor(p)}">${esc(p.title)}</span>${esc(t.task)}</button>`).join('')}</div>` : '');
+            })()}
+            ${c.skills.length ? `<h3>Skills</h3><div class="chips">${tagChips(c.skills, 'skills')}</div>` : ''}
+            ${c.locations.length ? `<h3>Locations</h3><div class="chips">${tagChips(c.locations, 'locations')}</div>` : ''}
+            <h3>Contact</h3>
+            <div class="contact-lines">${lines.join('') || '<p class="empty">No contact details yet.</p>'}</div>
+            ${socials.length ? `<h3>Social media</h3><div class="contact-lines">${socials.join('')}</div>` : ''}
+            ${c.notes ? `<h3>Notes</h3><p class="notes">${esc(c.notes)}</p>` : ''}
+            <div class="panel-actions">
+                <button class="btn" data-action="edit" data-id="${esc(c.id)}">Edit</button>
+                <button class="btn danger" data-action="delete" data-id="${esc(c.id)}">Delete</button>
+            </div>`;
+    }
+
+    $('#panelBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-action]');
+        if (!b) return;
+        const action = b.dataset.action;
+        if (action === 'back') select(null);
+        else if (action === 'select-contact') select('contact:' + b.dataset.id, true);
+        else if (action === 'select-hub') {
+            if (state.mode !== b.dataset.mode) setMode(b.dataset.mode);
+            select(b.dataset.mode + ':' + b.dataset.key, true);
+        } else if (action === 'edit') openForm(contacts.find(c => c.id === b.dataset.id));
+        else if (action === 'edit-project') openProjectForm(projects.find(p => p.id === b.dataset.id));
+        else if (action === 'new-project') openProjectForm(null);
+        else if (action === 'delete-project') deleteProject(b.dataset.id);
+        else if (action === 'delete') deleteContact(b.dataset.id);
+    });
+
+    // The selected contact, even when it has no node in the current view
+    function selectedContact() {
+        const sel = state.selected;
+        if (!sel || sel.type !== 'contact') return null;
+        return contacts.find(c => 'contact:' + c.id === sel.id) || null;
+    }
+
+    function select(id, centre = false) {
+        if (id && !nodeById.has(id) && id.startsWith('contact:') && contacts.some(c => 'contact:' + c.id === id)) {
+            state.selected = { type: 'contact', id }; // not drawn in this view, but show the profile
+        } else if (!id || !nodeById.has(id)) {
+            state.selected = null;
+        } else {
+            let n = nodeById.get(id);
+            // A placeholder role opens its project
+            if (n.type === 'role') { id = 'projects:' + n.project.id; n = nodeById.get(id); }
+            state.selected = { type: n.type, id };
+            if (centre) centreOn(n);
+        }
+        renderPanel();
+        applyClasses();
+    }
+
+    // ---------- Modes ----------
+    function setMode(mode) {
+        if (state.mode === mode) return;
+        state.mode = mode;
+        state.selected = null;
+        document.querySelectorAll('.switch-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        autoFit = true;
+        rebuild();
+    }
+
+    document.querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // ---------- Search ----------
+    $('#search').addEventListener('input', e => {
+        state.search = e.target.value.trim();
+        renderPanel();
+        applyClasses();
+    });
+
+    // ---------- View: pan / zoom / fit ----------
+    function stageArea() {
+        const narrow = innerWidth <= 900;
+        const top = narrow ? 110 : 76;
+        const right = narrow ? 0 : 360 + 40;
+        const bottom = narrow ? innerHeight * 0.42 + 24 : 20;
+        return { x: 0, y: top, w: innerWidth - right, h: innerHeight - top - bottom };
+    }
+
+    function fit(animate) {
+        if (!nodes.length) return;
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        nodes.forEach(n => {
+            const pad = n.r + (n.type === 'contact' ? 60 : 30);
+            x0 = Math.min(x0, n.x - pad); x1 = Math.max(x1, n.x + pad);
+            y0 = Math.min(y0, n.y - pad); y1 = Math.max(y1, n.y + pad + 10);
+        });
+        const a = stageArea();
+        const k = Math.max(0.2, Math.min(a.w / (x1 - x0), a.h / (y1 - y0), 1.5));
+        const target = {
+            k,
+            x: a.x + a.w / 2 - ((x0 + x1) / 2) * k,
+            y: a.y + a.h / 2 - ((y0 + y1) / 2) * k
+        };
+        if (animate) viewTarget = target;
+        else { Object.assign(view, target); applyView(); }
+    }
+
+    function centreOn(n) {
+        const a = stageArea();
+        const k = Math.max(view.k, 0.8);
+        viewTarget = { k, x: a.x + a.w / 2 - n.x * k, y: a.y + a.h / 2 - n.y * k };
+    }
+
+    function zoomAt(sx, sy, factor) {
+        const k = Math.max(0.2, Math.min(4, view.k * factor));
+        const wx = (sx - view.x) / view.k, wy = (sy - view.y) / view.k;
+        view.k = k;
+        view.x = sx - wx * k;
+        view.y = sy - wy * k;
+        viewTarget = null;
+        autoFit = false;
+        applyView();
+    }
+
+    const toWorld = e => {
+        const r = svg.getBoundingClientRect();
+        return { x: (e.clientX - r.left - view.x) / view.k, y: (e.clientY - r.top - view.y) / view.k };
+    };
+
+    svg.addEventListener('wheel', e => {
+        e.preventDefault();
+        const r = svg.getBoundingClientRect();
+        zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015));
+    }, { passive: false });
+
+    $('#zoomIn').addEventListener('click', () => { const a = stageArea(); zoomAt(a.x + a.w / 2, a.y + a.h / 2, 1.25); });
+    $('#zoomOut').addEventListener('click', () => { const a = stageArea(); zoomAt(a.x + a.w / 2, a.y + a.h / 2, 0.8); });
+    $('#fitBtn').addEventListener('click', () => fit(true));
+
+    // Drag nodes, pan background, click to select
+    let drag = null;
+    let pan = null;
+    const pointers = new Map();
+    let pinch = null;
+
+    svg.addEventListener('pointerdown', e => {
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        svg.setPointerCapture(e.pointerId);
+        if (pointers.size === 2) {
+            const [p1, p2] = [...pointers.values()];
+            pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y) };
+            drag = null; pan = null;
+            return;
+        }
+        const g = e.target.closest('.node');
+        if (g) {
+            drag = { node: nodeById.get(g.dataset.id), sx: e.clientX, sy: e.clientY, moved: false };
+        } else {
+            pan = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false };
+            svg.classList.add('panning');
+        }
+    });
+
+    svg.addEventListener('pointermove', e => {
+        if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && pointers.size === 2) {
+            const [p1, p2] = [...pointers.values()];
+            const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+            const r = svg.getBoundingClientRect();
+            zoomAt((p1.x + p2.x) / 2 - r.left, (p1.y + p2.y) / 2 - r.top, d / pinch.d);
+            pinch.d = d;
+            return;
+        }
+        if (drag) {
+            if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
+            if (drag.moved) {
+                const n = drag.node;
+                const w = toWorld(e);
+                n.fixed = true;
+                n.x = w.x; n.y = w.y;
+                if (n.type === 'hub') { n.tx = w.x; n.ty = w.y; }
+                alpha = Math.max(alpha, 0.3);
+                autoFit = false;
+            }
+        } else if (pan) {
+            const dx = e.clientX - pan.sx, dy = e.clientY - pan.sy;
+            if (!pan.moved && Math.hypot(dx, dy) > 4) pan.moved = true;
+            if (pan.moved) {
+                view.x = pan.vx + dx;
+                view.y = pan.vy + dy;
+                viewTarget = null;
+                autoFit = false;
+                applyView();
+            }
+        }
+    });
+
+    function endPointer(e) {
+        pointers.delete(e.pointerId);
+        if (pinch) { if (pointers.size < 2) pinch = null; return; }
+        if (drag) {
+            if (!drag.moved) select(drag.node.id);
+            drag.node.fixed = false;
+            drag = null;
+        } else if (pan) {
+            if (!pan.moved) select(null);
+            pan = null;
+            svg.classList.remove('panning');
+        }
+    }
+    svg.addEventListener('pointerup', endPointer);
+    svg.addEventListener('pointercancel', endPointer);
+
+    nodesLayer.addEventListener('pointerover', e => {
+        const g = e.target.closest('.node');
+        if (!g || drag || pan) return;
+        state.hover = g.dataset.id;
+        applyClasses();
+    });
+    nodesLayer.addEventListener('pointerout', e => {
+        const g = e.target.closest('.node');
+        if (!g || (e.relatedTarget && g.contains(e.relatedTarget))) return;
+        state.hover = null;
+        applyClasses();
+    });
+    nodesLayer.addEventListener('keydown', e => {
+        const g = e.target.closest('.node');
+        if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id); }
+    });
+
+    // ---------- Add / edit form ----------
+    const modal = $('#modal');
+    const form = $('#contactForm');
+    let editingId = null;
+
+    $('#studioChecks').innerHTML = STUDIOS.map(s =>
+        `<label class="check" style="--c:${s.color}"><input type="checkbox" name="studios" value="${s.id}"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</label>`).join('');
+    $('#socialInputs').innerHTML = SOCIALS.map(s =>
+        `<label class="field"><span>${esc(s.label)}</span><input name="social_${s.key}" placeholder="${s.key === 'other' || s.key === 'imdb' ? 'link' : '@handle or link'}"></label>`).join('');
+
+    function openForm(c) {
+        editingId = c ? c.id : null;
+        $('#modalTitle').textContent = c ? `Edit ${c.name}` : 'New contact';
+        form.reset();
+        if (c) {
+            form.name.value = c.name;
+            form.skills.value = c.skills.join(', ');
+            form.locations.value = c.locations.join(', ');
+            form.phone.value = c.phone;
+            form.email.value = c.email;
+            form.website.value = c.website;
+            form.notes.value = c.notes;
+            form.rating.value = c.rating ? String(c.rating) : '';
+            form.review.value = c.review;
+            form.querySelectorAll('input[name="studios"]').forEach(cb => { cb.checked = c.studios.includes(cb.value); });
+            SOCIALS.forEach(s => { form['social_' + s.key].value = c.socials[s.key] || ''; });
+        }
+        modal.classList.remove('hidden');
+        setTimeout(() => form.name.focus(), 30);
+    }
+
+    function closeForm() {
+        modal.classList.add('hidden');
+        editingId = null;
+    }
+
+    function uniqueId(name) {
+        const taken = new Set([...baseById.keys(), ...Object.keys(local.upserts)]);
+        let id = slug(name), i = 2;
+        while (taken.has(id)) id = `${slug(name)}-${i++}`;
+        return id;
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        if (!name) return;
+        const socials = {};
+        SOCIALS.forEach(s => {
+            const v = form['social_' + s.key].value.trim();
+            if (v) socials[s.key] = v;
+        });
+        const contact = normalize({
+            id: editingId || uniqueId(name),
+            name,
+            studios: [...form.querySelectorAll('input[name="studios"]:checked')].map(cb => cb.value),
+            skills: splitList(form.skills.value),
+            locations: splitList(form.locations.value),
+            phone: form.phone.value.trim(),
+            email: form.email.value.trim(),
+            website: form.website.value.trim(),
+            socials,
+            rating: form.rating.value,
+            review: form.review.value.trim(),
+            notes: form.notes.value.trim()
+        });
+        local.upserts[contact.id] = contact;
+        local.deleted = local.deleted.filter(id => id !== contact.id);
+        saveLocal();
+        closeForm();
+        rebuild();
+        select('contact:' + contact.id, true);
+    });
+
+    modal.addEventListener('click', e => {
+        if (e.target === modal || e.target.closest('[data-close]')) closeForm();
+    });
+    $('#addBtn').addEventListener('click', () => openForm(null));
+
+    function deleteContact(id) {
+        const c = contacts.find(x => x.id === id);
+        if (!c || !confirm(`Delete ${c.name} from the network?`)) return;
+        delete local.upserts[id];
+        if (baseById.has(id) && !local.deleted.includes(id)) local.deleted.push(id);
+        saveLocal();
+        state.selected = null;
+        rebuild();
+    }
+
+    // ---------- Project form ----------
+    const projectModal = $('#projectModal');
+    const projectForm = $('#projectForm');
+    let editingProjectId = null;
+
+    $('#projectStudio').innerHTML = '<option value="">—</option>' +
+        STUDIOS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+
+    // Person fields take a contact's name (linked) or any other name (grey guest)
+    const personText = x => (x.contact && contactById(x.contact) ? contactById(x.contact).name : x.name) || '';
+    function resolvePerson(text) {
+        text = str(text);
+        if (!text) return { contact: '', name: '' };
+        const c = contacts.find(c => fold(c.name) === fold(text));
+        return c ? { contact: c.id, name: '' } : { contact: '', name: text };
+    }
+
+    function stepRow(t = {}) {
+        return `<div class="edit-row step-row">
+            <label class="done-check" title="Done"><input type="checkbox" data-f="done" ${t.done ? 'checked' : ''}></label>
+            <input data-f="task" placeholder="Task, e.g. Finish script" value="${esc(t.task || '')}">
+            <input data-f="who" list="peopleList" placeholder="Who" value="${esc(personText(t))}">
+            <button type="button" class="icon-btn row-del" data-del aria-label="Remove step">&times;</button>
+        </div>`;
+    }
+
+    function creditRow(r = {}) {
+        return `<div class="edit-row credit-row">
+            <input data-f="role" placeholder="Role" value="${esc(r.role || '')}">
+            <input data-f="character" placeholder="Character" value="${esc(r.character || '')}">
+            <input data-f="who" list="peopleList" placeholder="Person (empty = open)" value="${esc(personText(r))}">
+            <input data-f="note" placeholder="Note" value="${esc(r.note || '')}">
+            <button type="button" class="icon-btn row-del" data-del aria-label="Remove role">&times;</button>
+        </div>`;
+    }
+
+    function openProjectForm(p) {
+        editingProjectId = p ? p.id : null;
+        $('#projectModalTitle').textContent = p ? `Edit ${p.title}` : 'New project';
+        projectForm.reset();
+        $('#peopleList').innerHTML = contacts.map(c => `<option value="${esc(c.name)}">`).join('');
+        const f = projectForm;
+        f.title.value = p ? p.title : '';
+        f.studio.value = p && p.studio ? p.studio : 'films';
+        f.format.value = p ? p.format : '';
+        f.brand.value = p ? p.brand : '';
+        f.link.value = p ? p.link : '';
+        f.shootFrom.value = p ? p.shoot.from : '';
+        f.shootTo.value = p ? p.shoot.to : '';
+        f.shootBackup.value = p ? p.shoot.backup : '';
+        f.shootNote.value = p ? p.shoot.note : '';
+        f.notes.value = p ? p.notes : '';
+        $('#stepRows').innerHTML = (p ? p.steps : []).map(stepRow).join('');
+        $('#creditRows').innerHTML = (p && p.credits.length ? p.credits : [{}]).map(creditRow).join('');
+        projectModal.classList.remove('hidden');
+        setTimeout(() => f.title.focus(), 30);
+    }
+
+    function closeProjectForm() {
+        projectModal.classList.add('hidden');
+        editingProjectId = null;
+    }
+
+    function uniqueProjectId(title) {
+        const taken = new Set([...baseProjectById.keys(), ...Object.keys(local.projects.upserts)]);
+        let id = slug(title), i = 2;
+        while (taken.has(id)) id = `${slug(title)}-${i++}`;
+        return id;
+    }
+
+    projectModal.addEventListener('click', e => {
+        if (e.target === projectModal || e.target.closest('[data-close]')) { closeProjectForm(); return; }
+        const add = e.target.closest('[data-add]');
+        if (add) {
+            const box = add.dataset.add === 'step' ? $('#stepRows') : $('#creditRows');
+            box.insertAdjacentHTML('beforeend', add.dataset.add === 'step' ? stepRow() : creditRow());
+            box.lastElementChild.querySelector('input:not([type=checkbox])').focus();
+            return;
+        }
+        const del = e.target.closest('[data-del]');
+        if (del) del.closest('.edit-row').remove();
+    });
+
+    projectForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const f = projectForm;
+        const title = f.title.value.trim();
+        if (!title) return;
+        const val = (row, k) => row.querySelector(`[data-f="${k}"]`).value.trim();
+        const steps = [...$('#stepRows').children].map(row => ({
+            task: val(row, 'task'), ...resolvePerson(val(row, 'who')), done: row.querySelector('[data-f="done"]').checked
+        })).filter(t => t.task);
+        const credits = [...$('#creditRows').children].map(row => ({
+            role: val(row, 'role'), character: val(row, 'character'), note: val(row, 'note'), ...resolvePerson(val(row, 'who'))
+        })).filter(r => r.role || r.contact || r.name);
+        const project = normalizeProject({
+            id: editingProjectId || uniqueProjectId(title),
+            title, studio: f.studio.value, format: f.format.value, brand: f.brand.value, link: f.link.value,
+            shoot: { from: f.shootFrom.value, to: f.shootTo.value, backup: f.shootBackup.value, note: f.shootNote.value },
+            steps, credits, notes: f.notes.value
+        });
+        local.projects.upserts[project.id] = project;
+        local.projects.deleted = local.projects.deleted.filter(id => id !== project.id);
+        saveLocal();
+        closeProjectForm();
+        if (state.mode !== 'projects') setMode('projects'); else rebuild();
+        select('projects:' + project.id, true);
+    });
+
+    function deleteProject(id) {
+        const p = projects.find(x => x.id === id);
+        if (!p || !confirm(`Delete the project “${p.title}”?`)) return;
+        delete local.projects.upserts[id];
+        if (baseProjectById.has(id) && !local.projects.deleted.includes(id)) local.projects.deleted.push(id);
+        saveLocal();
+        state.selected = null;
+        rebuild();
+    }
+
+    // ---------- Local changes bar / export ----------
+    function updateLocalBar() {
+        const n = localChangeCount();
+        $('#localBar').classList.toggle('hidden', n === 0);
+        $('#localText').textContent = `${n} change${n === 1 ? '' : 's'} saved in this browser only`;
+        const files = [contactChangeCount() && 'contacts.js', projectChangeCount() && 'projects.js'].filter(Boolean);
+        $('#exportBtn').textContent = 'Export ' + (files.join(' + ') || 'contacts.js');
+    }
+
+    function download(name, text) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    }
+
+    function contactsFile() {
+        return `// Allmer Network — contact list (source of truth for the graph).
+//
+// studios: any of "comics", "films", "music", "games", "journals"
+//          (a contact can belong to several, e.g. ["music", "films"])
+// socials: { instagram, linkedin, imdb, vimeo, youtube, tiktok, other } — a handle or a full link
+// rating:  1–5 stars for professionalism and artistic vision, or null if not rated yet
+// review:  short private comment that goes with the rating
+//
+// Contacts added in the app are kept in the browser until you press
+// "Export contacts.js" and replace this file with the downloaded one.
+
+window.CONTACTS = ${JSON.stringify(getContacts(), null, 2)};
+`;
+    }
+
+    function projectsFile() {
+        return `// Allmer Network — projects (shown in the "Projects" view).
+//
+// studio:  the medium, which sets the title color: "comics", "films", "music", "games", "journals"
+// format:  e.g. "Short film", "Feature film", "Album", "Board game"
+// brand:   the Allmer brand the project belongs to, e.g. "Scaretales"
+// link:    a page about the project
+// shoot:   { from, to, backup, note } — dates as "2027-02-01" (a day) or "2027-01" (a month only)
+// steps:   what still needs doing: { task, contact | name, done }
+// credits: one entry per role
+//   role:      the job, e.g. "Director", "Leading Actor"
+//   character: for acting roles, the character's name
+//   note:      casting or other note, e.g. "female"
+//   contact:   id of a contact in contacts.js (links to their profile)
+//   name:      a person who is not in contacts.js — shown in grey as a temporary colleague
+//   Leave out both contact and name for a role that is still open.
+//
+// Projects added or edited in the app are kept in the browser until you press
+// "Export" and replace this file with the downloaded projects.js.
+
+window.PROJECTS = ${JSON.stringify(getProjects(), null, 2)};
+`;
+    }
+
+    $('#exportBtn').addEventListener('click', () => {
+        const files = [];
+        if (contactChangeCount()) { download('contacts.js', contactsFile()); files.push('contacts.js'); }
+        if (projectChangeCount()) { setTimeout(() => download('projects.js', projectsFile()), 300); files.push('projects.js'); }
+        if (!files.length) return;
+        alert(`Downloaded ${files.join(' and ')}.\n\nReplace the file${files.length > 1 ? 's' : ''} in the "Simon Allmer Network" folder with ${files.length > 1 ? 'them' : 'it'}. The next time you open the page, these browser-only changes clear themselves.`);
+    });
+
+    $('#clearLocalBtn').addEventListener('click', () => {
+        if (!confirm('Discard all changes that were not exported?')) return;
+        local = { upserts: {}, deleted: [], projects: { upserts: {}, deleted: [] } };
+        saveLocal();
+        rebuild();
+    });
+
+    // ---------- Keyboard ----------
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            if (!projectModal.classList.contains('hidden')) closeProjectForm();
+            else if (!modal.classList.contains('hidden')) closeForm();
+            else select(null);
+        } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            $('#search').focus();
+        }
+    });
+
+    // ---------- Main loop ----------
+    function frame() {
+        if (tick() || drag) updatePositions();
+        if (viewTarget) {
+            const t = 0.15;
+            view.x += (viewTarget.x - view.x) * t;
+            view.y += (viewTarget.y - view.y) * t;
+            view.k += (viewTarget.k - view.k) * t;
+            if (Math.abs(viewTarget.x - view.x) < 0.5 && Math.abs(viewTarget.y - view.y) < 0.5 && Math.abs(viewTarget.k - view.k) < 0.002) {
+                Object.assign(view, viewTarget);
+                viewTarget = null;
+            }
+            applyView();
+        }
+        requestAnimationFrame(frame);
+    }
+
+    // ---------- Start ----------
+    if (PUBLIC) document.body.classList.add('public');
+    pruneLocal();
+    rebuild();
+    for (let i = 0; i < 150; i++) tick(); // settle before the first paint
+    autoFit = false;
+    updatePositions();
+    fit(false);
+    requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+
+</html>
