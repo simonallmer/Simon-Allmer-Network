@@ -205,9 +205,7 @@ window.CONTACTS = [
       "films"
     ],
     "skills": [
-      "Film Director",
-      "Film Producer",
-      "Script Writer"
+      "Film Assistant"
     ],
     "locations": [
       "Vienna"
